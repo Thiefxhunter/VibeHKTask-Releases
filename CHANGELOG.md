@@ -4,6 +4,38 @@ Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) es
 
 ---
 
+## [0.0.3] - 2026-12-18 (Build 3)
+
+Redesign visual completo com **SwiftUI Liquid Glass & Bento** nativo para iOS/iPadOS/macOS 26+, navegação em 5 abas dedicadas, seletor interativo por arraste contínuo e nova tela de Mídia full-bleed.
+
+### Adicionado
+- **Arquitetura Multi-Tela com `TabView` Nativo iOS 26**:
+  - Hub reorganizado em 5 abas principais: **Início**, **Stream**, **Controle**, **Mídia** e **Sistema**.
+  - Minimização fluida da barra inferior ao rolar (`.tabBarMinimizeBehavior(.onScrollDown)`) e acessório inferior translúcido (`.tabViewBottomAccessory`) para retomar Stream ou controlar Mídia de qualquer aba.
+  - Barra inferior flutuante Liquid Glass dedicada para macOS (`LiquidGlassBottomBar`).
+- **Seletor Interativo `LiquidGlassCategoryPill`**:
+  - Lente translúcida neutra com expansão uniforme centralizada (`anchor: .center`) ao pressionar e segurar, permitindo arrastar o dedo continuamente entre todas as categorias.
+- **Nova Tela Bento `Sistema → Rede` (`HubNetworkGlassView`)**:
+  - Substitui o formulário opaco anterior por cards Bento translúcidos cobrindo Diagnóstico (`/api/health`), Seletor de Rota (`Auto / LAN / Tailscale / Manual`) com URLs completas, Descoberta UDP (`8764`), Wake-on-LAN & Scan de Rede, grade `2×2` de Energia Remota e Segurança HTTPS/Bearer.
+- **Base Visual Unificada (`.vibeGlassCard` & `HubScreenHeader`)**:
+  - Cards translúcidos com brilho diagonal, borda especular e cabeçalhos padronizados em todas as abas (`Início`, `Stream`, `Controle`, `Mídia` e `Sistema`).
+
+### Melhorado
+- **Tela `Mídia & Volume` Full-Bleed**:
+  - Capa do álbum grande de ponta a ponta com degradê suave integrado ao player translúcido e aura desfocada ao fundo.
+  - Badges superiores (`Spotify` / `Tocando` / `Pausado`) e cursor da barra de progresso em Liquid Glass interativo.
+  - Controles de transporte redesenhados em 3 botões simétricos e centralizados (`Anterior`, `Play/Pause`, `Próxima`) + 4 presets rápidos de volume (`25%`, `50%`, `75%`, `100%`).
+- **Central de Alertas, Telemetria e Sobre**:
+  - `NotificationsCenterSheet` migrado de `List` opaca para cards Liquid Glass (Atualização do Host, Limites de CPU/RAM e Histórico).
+  - `TelemetryDashboardView` atualizado com cards `.vibeGlassCard` e barras visuais de uso para CPU, GPU e RAM.
+  - `AboutView` uniformizado em Liquid Glass preservando o desbloqueio de Debug por 7 toques na versão.
+
+### Corrigido
+- **Navegação em `Sistema`**: removidos os pills empilhados, unificando `Telemetria`, `Rede`, `Alertas` e `Sobre` em um único seletor Liquid Glass.
+- **Escala do Pill de Categorias**: corrigida a expansão assimétrica ao segurar o dedo, garantindo ampliação uniforme e fluida.
+
+---
+
 ## [0.0.2] - 2026-12-17 (Build 2)
 
 Atualização focada em fluidez, experiência em tela cheia no macOS, controle Xbox multitouch, HUD ocultável, troca suave entre dispositivos e integração de mídia no iOS.
