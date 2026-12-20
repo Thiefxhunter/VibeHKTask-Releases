@@ -51,13 +51,15 @@ O **VibeHKTask** não é apenas mais um cliente Moonlight. Ele trabalha em conju
 ## 🎬 Em Ação
 
 <p align="center">
-  <img src="screenshots/gifs/iphone-hub-tour.gif" alt="Tour pelas abas do VibeHKTask no iPhone" width="38%" />
+  <img src="screenshots/gifs/iphone-hub-tour.gif" alt="Tour Liquid Glass no iPhone" width="24%" />
   &nbsp;&nbsp;
-  <img src="screenshots/gifs/ipad-multitask.gif" alt="Uso responsivo no iPad" width="54%" />
+  <img src="screenshots/gifs/ipad-multitask.gif" alt="iPad Landscape Liquid Glass" width="38%" />
+  &nbsp;&nbsp;
+  <img src="screenshots/gifs/ingame-hud.gif" alt="HUD 3 estados e Controle Xbox (Mockscreen)" width="34%" />
 </p>
 
 <p align="center">
-  <sub><i>Esquerda: navegação nas 5 abas (Início, Stream, Controle, Mídia, Sistema) • Direita: layout responsivo no iPad</i></sub>
+  <sub><i>Esquerda: rolagem e refração Liquid Glass no iPhone • Centro: iPad em Landscape (Início, Mídia 50/50, Controle, Sistema) • Direita: HUD de 3 estados e Controle Xbox multitouch</i></sub>
 </p>
 
 ---
