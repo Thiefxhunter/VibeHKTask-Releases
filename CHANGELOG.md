@@ -4,6 +4,27 @@ Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) es
 
 ---
 
+## [0.0.8] - 2026-12-20 (Build 8)
+
+Melhorias de **ergonomia e precisão** na stream, na tela inicial e no **Companion watchOS**, além de correção no disparo da tela de Novidades.
+
+### Melhorado
+- **Mouse Indireto na Stream (`StreamSessionView` / `VideoLayerHostUIView`)**:
+  - Acumulação por evento e curva de aceleração proporcional à velocidade do dedo (`1,15x` em movimentos lentos até `~3,8x` em arrastes rápidos), eliminando a sensação de lentidão/atraso ao arrastar.
+- **Botão Flutuante do HUD (`FloatingHUDRevealButtonView`)**:
+  - Posição normalizada persistida via `@AppStorage` (lembra o último local onde foi solto em retrato, paisagem ou janela redimensionada) e margens seguras ampliadas para não acionar o ajuste de escala/janela do iPadOS e macOS.
+- **Seletor de Rota na Home (`TrainerHubView`)**:
+  - Pílula horizontal `Auto | LAN | Tailscale` substituída por menu nativo compacto (`Rota: Auto`), eliminando cliques acidentais no Tailscale durante a rolagem vertical da tela inicial.
+
+### Corrigido
+- **Tela de Novidades (`ContentView`)**:
+  - Removido o disparo tardio em `.onChange(of: scenePhase)` que fazia o modal de Novidades aparecer apenas ao baixar/fechar a Central de Notificações do iOS; agora avalia de forma determinística na janela de boot logo após a splash.
+- **Companion watchOS (`WatchMediaView`, `WatchContentView`, `WatchHubStore`, `WatchSyncBridge`)**:
+  - Conteúdo da aba **Mídia** envolvido em `ScrollView` para não sobrepor o título de navegação `"Mídia"`.
+  - Aba, payload (`activeGame`) e comandos de **Trainer** bloqueados e ocultos no Apple Watch quando `isTrainerFeaturesEnabled == false` (regra adicionada também como gate bloqueante no QA).
+
+---
+
 ## [0.0.7] - 2026-12-20 (Build 7)
 
 Correção de responsividade no **modo mouse indireto** e fluidez no **botão flutuante do HUD** durante o stream.
