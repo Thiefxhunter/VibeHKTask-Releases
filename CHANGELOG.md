@@ -4,6 +4,19 @@ Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) es
 
 ---
 
+## [0.0.12] - 2026-12-20 (Build 12)
+
+Correções críticas para o **Trackpad Remoto** no iPhone/iPad e para a **sessão de stream em fullscreen no macOS**.
+
+### Corrigido
+- **Trackpad & Teclado Remoto (`TrainerClient`)**:
+  - `makeEndpointURL(path:queryItems:)` agora utiliza `hubStore?.activeHostBaseURL` para `/api/mouse`, `/api/type` e perfis gerenciados pelo Host, corrigindo comandos que falhavam silenciosamente quando a rota ativa usava HTTPS, Tailscale, DNS customizado ou porta deslocada.
+- **Fullscreen & HUD no macOS (`StreamSessionView`)**:
+  - `configureMacStreamWindow(entering: true)` agora aplica `.fullSizeContentView`, `titlebarAppearsTransparent = true`, `titlebarSeparatorStyle = .none` e `backgroundColor = .black`, eliminando a barra cinza superior na janela de stream.
+  - `topHUDContainer` e os controles flutuantes da HUD foram movidos para dentro do `ZStack` com `zIndex(20)` / `zIndex(25)` acima da camada de vídeo (`AVSampleBufferDisplayLayer`).
+
+---
+
 ## [0.0.11] - 2026-12-20 (Build 11)
 
 **Localização completa** para **Português (Brasil)**, **English** e **Español** em todas as plataformas Apple, **sincronização de idioma com o VibeHKTask Host** e **documentação multilíngue** no repositório.
