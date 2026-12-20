@@ -4,6 +4,35 @@ Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) es
 
 ---
 
+## [0.0.10] - 2026-12-20 (Build 10)
+
+**Home redesenhada** com botão hero `Jogos`, **layout responsivo** para iPad e iPhone Landscape, **polimento visual** em Sobre e Novidades, abertura instantânea da janela de stream, mouse indireto natural e estabilidade do **Menu Energia**.
+
+### Melhorado
+- **Home Redesenhada & Botão Hero `Jogos` (`TrainerHubView`, `StreamGamesCatalogView`, `ContentView`)**:
+  - Novo botão circular **Jogos** em destaque na Home com alinhamento uniforme dos controles laterais e reset automático do catálogo de jogos ao clicar em **Jogos**.
+  - Cabeçalho compacto na horizontal com controles de **Energia/Bloquear** centralizados e atalhos independentes na toolbar com **Liquid Glass**.
+- **Layout Responsivo iPad & iPhone Landscape (`NowPlayingMediaCard`, `TrackpadView`)**:
+  - Aba **Mídia** no iPad dividida em **50% / 50%** (Player + Volume do Windows).
+  - Aba **Controle / Trackpad** no iPad expandida em largura total.
+  - Aba **Mídia** no iPhone Landscape com capa *full-bleed* em degradê lateral e Volume centralizado sem lacunas.
+- **Polimento Visual (`AboutView`, `WhatsNewBannerView`)**:
+  - Alinhamento pareado dos cards de **Autoria** e **Repositórios** na tela **Sobre**.
+  - Botão **Continuar** flutuante limpo na tela de **Novidades**, sem linhas retangulares.
+- **Abertura Instantânea da Stream (`StreamSessionView`, `TrainerHubStore`, `StreamGamesCatalogView`)**:
+  - Ao iniciar um jogo do zero ou tocar em **Retomar**, a janela de vídeo abre imediatamente exibindo o progresso em etapas (*Validando sessão*, *Preparando no Windows*, *Negociando vídeo e áudio*), sem travar o usuário na tela anterior.
+- **Mouse Indireto Natural (`StreamSessionView` / `VideoLayerHostUIView`)**:
+  - Curva de aceleração recalibrada para movimento natural e proporcional ao dedo (`1,0x` em movimentos lentos/precisos até `~2,2x` em arrastes rápidos).
+
+### Corrigido
+- **Menu Energia na Home (`TrainerHubView`)**:
+  - `HostQuickShortcutsHeaderBar` agora conforma com `Equatable` (comparando apenas estados primitivos e ignorando closures) e é invocado com `.equatable()`, eliminando o *flickering* do menu aberto durante os ticks de telemetria em tempo real.
+- **Barra de Navegação na Horizontal & Pílula Retomar (`NowPlayingMediaCard`, `ContentView`)**:
+  - Desativados o encolhimento automático (`.tabBarMinimizeBehavior(.never)`) e o acessório flutuante inferior na horizontal do iPhone para eliminar piscadas e saltos da barra de navegação ao alternar entre **Início** e **Stream**.
+  - Reduzida a altura da arte e o espaçamento vertical do card de reprodução embutido no iPhone, elevando o card de **Volume do Windows** acima da pílula `tabViewBottomAccessory` (**Retomar**) com `bottomBarInset` dinâmico (`82 pt` quando ativo).
+
+---
+
 ## [0.0.9] - 2026-12-20 (Build 9)
 
 Polimento visual no **seletor de rota no macOS**.
