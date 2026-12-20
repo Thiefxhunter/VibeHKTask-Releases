@@ -4,6 +4,22 @@ Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) es
 
 ---
 
+## [0.0.11] - 2026-12-20 (Build 11)
+
+**Localização completa** para **Português (Brasil)**, **English** e **Español** em todas as plataformas Apple, **sincronização de idioma com o VibeHKTask Host** e **documentação multilíngue** no repositório.
+
+### Adicionado
+- **Localização Completa (`Localizable.xcstrings`, `InfoPlist.xcstrings` — iOS, iPadOS, macOS & watchOS)**:
+  - Tradução completa de 922 strings no app principal e 52 strings no `VibeHTask Watch` para **English (`en`)** e **Español (`es`)**, mantendo **Português (`pt-BR`)** como idioma base.
+  - Detecção automática pelo idioma do sistema com suporte nativo a override por app em **Ajustes → VibeHKTask → Idioma** no iOS/iPadOS e **Ajustes do Sistema → Idioma e Região** no macOS.
+- **Card de Idioma & Sincronização com o Host (`AboutView`, `TrainerHubStore`, `HostModels`)**:
+  - Novo card **Idioma do Aplicativo** em **Sistema → Sobre** com atalho direto para os Ajustes do iOS / Idioma e Região do macOS.
+  - Suporte ao contrato `GET /api/health` (`language`, `effectiveLanguage`) e `POST /api/settings/language` (`auto`, `pt`, `en`, `es`) para alterar o idioma do **VibeHKTask Host** no Windows direto do app.
+- **Documentação Multilíngue no GitHub (`README.md`, `README.pt-BR.md`, `README.es.md`)**:
+  - `README.md` em inglês como entrada padrão internacional, acompanhado de `README.pt-BR.md` e `README.es.md` com seletor de idiomas no topo.
+
+---
+
 ## [0.0.10] - 2026-12-20 (Build 10)
 
 **Home redesenhada** com botão hero `Jogos`, **layout responsivo** para iPad e iPhone Landscape, **polimento visual** em Sobre e Novidades, abertura instantânea da janela de stream, mouse indireto natural e estabilidade do **Menu Energia**.

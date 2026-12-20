@@ -1,15 +1,22 @@
 <p align="center">
+  <strong>🌐 Language:</strong>
+  <strong>English</strong> •
+  <a href="./README.pt-BR.md">Português (Brasil)</a> •
+  <a href="./README.es.md">Español</a>
+</p>
+
+<p align="center">
   <img src="screenshots/banner-showcase.png" alt="VibeHKTask — Multi-Device Liquid Glass Showcase" width="100%" />
 </p>
 
 <h1 align="center">VibeHKTask</h1>
 
 <p align="center">
-  <strong>Cliente nativo Apple (iOS • iPadOS • macOS • watchOS) e Companion App para PC Windows com Vibepollo + MoonlightCore</strong>
+  <strong>Native Apple client (iOS • iPadOS • macOS • watchOS) and Companion App for Windows PC with Vibepollo + MoonlightCore</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.10"><img src="https://img.shields.io/badge/Version-0.0.10-00d4ff?style=flat-square" alt="Version 0.0.10" /></a>
+  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.11"><img src="https://img.shields.io/badge/Version-0.0.11-00d4ff?style=flat-square" alt="Version 0.0.11" /></a>
   <img src="https://img.shields.io/badge/Platforms-iOS%2026%20%7C%20iPadOS%2026%20%7C%20macOS%2026%20%7C%20watchOS-blue?style=flat-square" alt="Platforms" />
   <img src="https://img.shields.io/badge/UI-SwiftUI%20Liquid%20Glass-7c3aed?style=flat-square" alt="SwiftUI Liquid Glass" />
   <img src="https://img.shields.io/badge/Streaming-Vibepollo%20%2B%20MoonlightCore-10b981?style=flat-square" alt="Vibepollo + MoonlightCore" />
@@ -18,65 +25,65 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.10"><strong>⬇️ Download v0.0.10</strong></a> •
-  <a href="#-instalação"><strong>📲 Guia de Instalação</strong></a> •
-  <a href="#-em-ação"><strong>🎬 Em Ação</strong></a> •
+  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.11"><strong>⬇️ Download v0.0.11</strong></a> •
+  <a href="#-installation"><strong>📲 Installation Guide</strong></a> •
+  <a href="#-in-action"><strong>🎬 In Action</strong></a> •
   <a href="./CHANGELOG.md"><strong>📋 Changelog</strong></a>
 </p>
 
 ---
 
-O **VibeHKTask** não é apenas mais um cliente Moonlight. Ele trabalha em conjunto com o **[VibeHKTask-Host](https://github.com/Thiefxhunter/VibeHKTask-Host)** no Windows para transformar seu iPhone, iPad, Mac e Apple Watch em um controle completo do PC: você liga a máquina via Wake-on-LAN, abre jogos direto no perfil certo de resolução/FPS/HDR, controla Spotify e volume pela Dynamic Island, usa o iPhone como trackpad 120 Hz fora da stream e troca de dispositivo sem fechar o jogo.
+**VibeHKTask** isn't just another Moonlight client. It works together with **[VibeHKTask-Host](https://github.com/Thiefxhunter/VibeHKTask-Host)** on Windows to turn your iPhone, iPad, Mac, and Apple Watch into a complete PC remote: wake your machine over Wake-on-LAN, launch games straight into the right resolution/FPS/HDR profile, control Spotify and volume from the Dynamic Island, use your iPhone as a 120 Hz trackpad outside the stream, and switch devices without closing your game.
 
 ---
 
-## ⚡ O que o VibeHKTask faz que nenhum outro fork de Sunshine/Vibepollo faz
+## ⚡ What VibeHKTask does that no other Sunshine/Vibepollo fork does
 
-| Recurso | Moonlight / Forks Padrão | VibeHKTask + Host |
+| Feature | Moonlight / Standard Forks | VibeHKTask + Host |
 | :--- | :--- | :--- |
-| **📊 Telemetria no Hub & In-Game** | Só estatísticas básicas de rede/decodificação dentro da stream | CPU, GPU, VRAM, temperatura, watts, FPS, frametime e espaço em disco no Hub e em pill discreto no jogo |
-| **🎵 Mídia na Dynamic Island / Central de Controle** | Não existe | Spotify e players do Windows integrados nativamente à Tela de Bloqueio, Central de Controle e Dynamic Island |
-| **🖱️ Trackpad 120 Hz + Teclado fora da stream** | Só funciona com sessão de vídeo aberta | Trackpad ProMotion 120 Hz (com arraste, clique direito e rolagem 2 dedos) e teclado completos sem abrir vídeo |
-| **🔄 Handoff suave + Display Virtual + Restauração** | Fechar e reabrir manualmente; risco de ficar preso no monitor virtual | Troca de Mac → iPad → iPhone sem fechar o jogo, ajustando resolução/FPS/HDR sob demanda e com botão seguro **Restaurar Monitores** |
-| **✨ RTX HDR ao vivo** | Precisa configurar antes ou reiniciar | Liga e desliga o RTX HDR em tempo real durante a sessão |
-| **🔐 Controle do Daemon & PIN no app** | Exige abrir o navegador na porta web do host | Inicia, para, reinicia o Vibepollo, pareia clientes com PIN de 4 dígitos e desconecta sessões direto do app |
-| **🎮 HUD 3 estados + Xbox multitouch** | Barra fixa ou botões simples | HUD ocultável (completo, botão flutuante reposicionável ou 100% oculto) + controle Xbox UIKit multitouch respeitando safe area/notch |
-| **🖥️ macOS Fullscreen travado Retina 1:1** | Janela comum com barra e escala aproximada | Fullscreen travado sem arraste acidental, cursor local oculto alinhado 1:1 e vídeo em escala Retina nativa sem fila de frames |
-| **🛡️ Entrada UAC / Winlogon** | Trava na tela de administrador ou bloqueio | Toque, trackpad, rolagem e teclado continuam funcionando no UAC e na tela de logon do Windows |
-| **📡 Descoberta UDP `instanceId` + Rota Híbrida** | Quebra quando o IP muda ou exige trocar host manual | Descoberta UDP (`8764`) imune a DHCP e troca transparente entre LAN e Tailscale (`Auto → LAN → Tailscale`) sobre HTTPS/TLS |
-| **⌚ Apple Watch Companion** | Não existe | App nativo no Apple Watch (`VibeHTask Watch`) para status do PC, mídia, energia e atalhos rápidos no pulso |
+| **📊 Hub & In-Game Telemetry** | Basic network/decode stats only inside the stream | CPU, GPU, VRAM, temperature, watts, FPS, frametime, and disk space in the Hub and in a discreet in-game pill |
+| **🎵 Media in Dynamic Island / Control Center** | Not supported | Spotify and Windows media players natively integrated with Lock Screen, Control Center, and Dynamic Island |
+| **🖱️ 120 Hz Trackpad + Keyboard outside stream** | Only works while a video session is open | Full ProMotion 120 Hz trackpad (drag, right-click, 2-finger scroll) and keyboard without opening video |
+| **🔄 Seamless Handoff + Virtual Display + Restore** | Manual close & reopen; risk of getting stuck on the virtual monitor | Switch Mac → iPad → iPhone without closing the game, adjusting resolution/FPS/HDR on demand with a safe **Restore Displays** button |
+| **✨ Live RTX HDR** | Must be configured beforehand or requires restart | Toggle RTX HDR in real time during an active session |
+| **🔐 In-App Daemon & PIN Control** | Requires opening the host web UI in a browser | Start, stop, restart Vibepollo, pair clients with a 4-digit PIN, and disconnect sessions directly from the app |
+| **🎮 3-State HUD + Multitouch Xbox** | Fixed bar or simple buttons | Hideable HUD (full, repositionable floating button, or 100% hidden) + UIKit multitouch Xbox controller respecting safe area/notch |
+| **🖥️ macOS Locked Retina 1:1 Fullscreen** | Regular window with title bar and approximate scaling | Locked fullscreen with no accidental drag, hidden local cursor aligned 1:1, and native Retina video with zero frame queue |
+| **🛡️ UAC / Winlogon Input** | Gets stuck on administrator prompts or lock screen | Touch, trackpad, scroll, and keyboard keep working on Windows UAC and logon screens |
+| **📡 UDP `instanceId` Discovery + Hybrid Route** | Breaks on IP change or requires manual host switching | DHCP-proof UDP (`8764`) discovery and transparent switching between LAN and Tailscale (`Auto → LAN → Tailscale`) over HTTPS/TLS |
+| **⌚ Apple Watch Companion** | Not supported | Native Apple Watch app (`VibeHTask Watch`) for PC status, media, power, and quick actions on your wrist |
 
 ---
 
-## 🎬 Em Ação
+## 🎬 In Action
 
 <p align="center">
-  <img src="screenshots/gifs/iphone-hub-tour.gif" alt="Tour Liquid Glass no iPhone" width="24%" />
+  <img src="screenshots/gifs/iphone-hub-tour.gif" alt="iPhone Liquid Glass Tour" width="24%" />
   &nbsp;&nbsp;
   <img src="screenshots/gifs/ipad-multitask.gif" alt="iPad Landscape Liquid Glass" width="38%" />
   &nbsp;&nbsp;
-  <img src="screenshots/gifs/ingame-hud.gif" alt="HUD 3 estados e Controle Xbox (Mockscreen)" width="34%" />
+  <img src="screenshots/gifs/ingame-hud.gif" alt="3-State HUD and Xbox Controller (Mockscreen)" width="34%" />
 </p>
 
 <p align="center">
-  <sub><i>Esquerda: rolagem e refração Liquid Glass no iPhone • Centro: iPad em Landscape (Início, Mídia 50/50, Controle, Sistema) • Direita: HUD de 3 estados e Controle Xbox multitouch</i></sub>
+  <sub><i>Left: Liquid Glass scrolling and refraction on iPhone • Center: iPad in Landscape (Home, Media 50/50, Control, System) • Right: 3-state HUD and multitouch Xbox controller</i></sub>
 </p>
 
 ---
 
 ## 📸 Screenshots
 
-> Todas as capturas abaixo refletem a interface **Liquid Glass** da versão **v0.0.10** em cada dispositivo.
+> All screenshots below showcase the **Liquid Glass** interface of **v0.0.11** on each device.
 
 ### iPhone
-| Início | Stream & Catálogo | In-Game (HUD & Xbox) | Mídia | Sistema & Rede |
+| Home | Stream & Catalog | In-Game (HUD & Xbox) | Media | System & Network |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="screenshots/iphone-home.png" alt="iPhone Início" width="175" /> | <img src="screenshots/iphone-stream.png" alt="iPhone Stream e Catálogo" width="175" /> | <img src="screenshots/iphone-ingame.png" alt="iPhone In-Game" width="175" /> | <img src="screenshots/iphone-media.png" alt="iPhone Mídia" width="175" /> | <img src="screenshots/iphone-network.png" alt="iPhone Sistema e Rede" width="175" /> |
+| <img src="screenshots/iphone-home.png" alt="iPhone Home" width="175" /> | <img src="screenshots/iphone-stream.png" alt="iPhone Stream & Catalog" width="175" /> | <img src="screenshots/iphone-ingame.png" alt="iPhone In-Game" width="175" /> | <img src="screenshots/iphone-media.png" alt="iPhone Media" width="175" /> | <img src="screenshots/iphone-network.png" alt="iPhone System & Network" width="175" /> |
 
 ### iPad
-| Início | Mídia (50% / 50%) | Controle (Largura Total) |
+| Home | Media (50% / 50%) | Control (Full Width) |
 | :---: | :---: | :---: |
-| <img src="screenshots/ipad-home.png" alt="iPad Início" width="280" /> | <img src="screenshots/ipad-media.png" alt="iPad Mídia" width="280" /> | <img src="screenshots/ipad-control.png" alt="iPad Controle" width="280" /> |
+| <img src="screenshots/ipad-home.png" alt="iPad Home" width="280" /> | <img src="screenshots/ipad-media.png" alt="iPad Media" width="280" /> | <img src="screenshots/ipad-control.png" alt="iPad Control" width="280" /> |
 
 ### macOS & Apple Watch
 | macOS Hub | watchOS Companion |
@@ -85,79 +92,79 @@ O **VibeHKTask** não é apenas mais um cliente Moonlight. Ele trabalha em conju
 
 ---
 
-## 📋 Requisitos
+## 📋 Requirements
 
 - **iPhone / iPad**: iOS / iPadOS `26.0+`
-- **Mac**: macOS `26.0+` (Apple Silicon ou Intel)
-- **Apple Watch** *(opcional)*: watchOS `26.0+` (instalado automaticamente junto com o app de iPhone)
-- **PC Windows**: **[VibeHKTask-Host](https://github.com/Thiefxhunter/VibeHKTask-Host)** rodando no Windows com o **Vibepollo** configurado
+- **Mac**: macOS `26.0+` (Apple Silicon or Intel)
+- **Apple Watch** *(optional)*: watchOS `26.0+` (automatically installed alongside the iPhone app)
+- **Windows PC**: **[VibeHKTask-Host](https://github.com/Thiefxhunter/VibeHKTask-Host)** running on Windows with **Vibepollo** configured
 
 ---
 
-## 📲 Instalação
+## 📲 Installation
 
-Baixe os arquivos oficiais da versão atual na página de releases:
-👉 **[VibeHKTask Releases — v0.0.10](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.10)**
+Download the official release binaries from the releases page:
+👉 **[VibeHKTask Releases — v0.0.11](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.11)**
 
 ---
 
-### 🖥️ macOS (`VibeHKTask-macOS-v0.0.10.zip`)
+### 🖥️ macOS (`VibeHKTask-macOS-v0.0.11.zip`)
 
-1. Baixe o arquivo **`VibeHKTask-macOS-v0.0.10.zip`** na [página da release v0.0.10](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.10).
-2. Dê dois cliques no `.zip` para extrair e arraste o **`VibeHTask.app`** para a pasta **`/Applications`** (Aplicativos).
-3. Como o app é distribuído fora da Mac App Store e sem notarização da Apple, o Gatekeeper pode bloquear na primeira abertura. Para liberar:
-   - **Pelo Finder**: clique com o **botão direito** (ou `Control + clique`) em `/Applications/VibeHTask.app` → **Abrir** → confirme em **Abrir**. *(No macOS Sequoia/Tahoe, se aparecer apenas "Mover para o Lixo", vá em **Ajustes do Sistema → Privacidade e Segurança**, role até o aviso do `VibeHTask` e clique em **Abrir Mesmo Assim**).*
-   - **Ou pelo Terminal** *(mais rápido)*:
+1. Download **`VibeHKTask-macOS-v0.0.11.zip`** from the [v0.0.11 release page](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.11).
+2. Double-click the `.zip` to extract it and drag **`VibeHTask.app`** into **`/Applications`**.
+3. Since the app is distributed outside the Mac App Store without Apple notarization, Gatekeeper may block the first launch. To allow it:
+   - **Via Finder**: **Right-click** (or `Control + click`) `/Applications/VibeHTask.app` → **Open** → confirm **Open**. *(On macOS Sequoia/Tahoe, if only "Move to Trash" appears, go to **System Settings → Privacy & Security**, scroll down to the `VibeHTask` notice, and click **Open Anyway**).*
+   - **Or via Terminal** *(fastest)*:
      ```bash
      xattr -cr /Applications/VibeHTask.app
      ```
-4. Na primeira abertura, autorize a permissão de **Rede Local** quando o macOS solicitar.
+4. On first launch, allow the **Local Network** permission when macOS prompts.
 
 ---
 
-### 📱 iOS / iPadOS (`VibeHKTask-iOS-v0.0.10.ipa`)
+### 📱 iOS / iPadOS (`VibeHKTask-iOS-v0.0.11.ipa`)
 
-O arquivo **`VibeHKTask-iOS-v0.0.10.ipa`** já vem com o app do **Apple Watch (`VibeHTask Watch`) embarcado**. Escolha qualquer um dos métodos de sideload abaixo:
+The **`VibeHKTask-iOS-v0.0.11.ipa`** bundle already includes the embedded **Apple Watch (`VibeHTask Watch`)** app. Choose any sideloading method below:
 
-#### Opção 1: Sideloadly (Windows ou Mac — mais simples para começar)
-1. Instale o [Sideloadly](https://sideloadly.io/) no Windows ou Mac e conecte o iPhone/iPad via cabo USB (ou Wi-Fi se já pareado).
-2. Baixe o **`VibeHKTask-iOS-v0.0.10.ipa`** e arraste-o para a janela do Sideloadly.
-3. Digite seu **Apple ID** (conta gratuita expira a cada **7 dias**; conta Apple Developer paga vale por **1 ano**).
-4. Clique em **Start** e aguarde concluir a instalação no aparelho.
-5. No iPhone/iPad, vá em **Ajustes → Geral → Gestão de VPN e Dispositivos**, toque no seu Apple ID em *App de Desenvolvedor* e toque em **Confiar**.
+#### Option 1: Sideloadly (Windows or Mac — easiest to get started)
+1. Install [Sideloadly](https://sideloadly.io/) on Windows or Mac and connect your iPhone/iPad via USB cable (or Wi-Fi if already paired).
+2. Download **`VibeHKTask-iOS-v0.0.11.ipa`** and drag it into the Sideloadly window.
+3. Enter your **Apple ID** (free accounts expire every **7 days**; paid Apple Developer accounts last **1 year**).
+4. Click **Start** and wait for installation to finish.
+5. On your iPhone/iPad, go to **Settings → General → VPN & Device Management**, tap your Apple ID under *Developer App*, and tap **Trust**.
 
-#### Opção 2: SideStore / AltStore (renovação automática sem PC)
-1. Configure o [SideStore](https://sidestore.io/) (recomendado — funciona direto no iPhone sem precisar de PC após o setup inicial) ou o [AltStore](https://altstore.io/) no seu aparelho.
-2. Baixe o **`VibeHKTask-iOS-v0.0.10.ipa`** no Safari / app Arquivos do iPhone ou iPad.
-3. Abra o **SideStore** (com a VPN WireGuard/StosVPN ativa) ou **AltStore**, vá na aba **My Apps**, toque no **`+`** e selecione o `.ipa` baixado.
-4. O app será assinado e instalado direto no dispositivo, com renovação automática antes dos 7 dias.
+#### Option 2: SideStore / AltStore (automatic refresh without PC)
+1. Set up [SideStore](https://sidestore.io/) (recommended — works directly on iPhone without a PC after initial setup) or [AltStore](https://altstore.io/) on your device.
+2. Download **`VibeHKTask-iOS-v0.0.11.ipa`** in Safari / Files app on your iPhone or iPad.
+3. Open **SideStore** (with WireGuard/StosVPN enabled) or **AltStore**, go to **My Apps**, tap **`+`**, and select the downloaded `.ipa`.
+4. The app will be signed and installed directly on your device with automatic refresh before the 7-day expiry.
 
-#### Opção 3: Feather (assinatura on-device com certificado próprio)
-1. Se você usa um certificado de desenvolvedor `.p12` + `.mobileprovision` próprio no [Feather](https://github.com/khcrysalis/Feather), importe o **`VibeHKTask-iOS-v0.0.10.ipa`** na biblioteca do Feather.
-2. Toque para assinar usando seu certificado e selecione **Install** para instalar direto no iOS/iPadOS.
+#### Option 3: Feather (on-device signing with custom certificate)
+1. If you use your own `.p12` + `.mobileprovision` developer certificate in [Feather](https://github.com/khcrysalis/Feather), import **`VibeHKTask-iOS-v0.0.11.ipa`** into your Feather library.
+2. Sign it using your certificate and tap **Install** to install directly on iOS/iPadOS.
 
-#### Opção 4: iLoader (Windows ou Mac)
-1. Baixe e abra o **iLoader** no seu computador com o iPhone/iPad conectado.
-2. Carregue o arquivo **`VibeHKTask-iOS-v0.0.10.ipa`**, informe as credenciais de assinatura solicitadas e inicie a instalação.
-3. Caso seja sua primeira assinatura com conta gratuita, ative a confiança do perfil em **Ajustes → Geral → Gestão de VPN e Dispositivos**.
+#### Option 4: iLoader (Windows or Mac)
+1. Download and open **iLoader** on your computer with your iPhone/iPad connected.
+2. Load **`VibeHKTask-iOS-v0.0.11.ipa`**, enter your signing credentials, and start the installation.
+3. If this is your first free-account signature, trust the profile under **Settings → General → VPN & Device Management**.
 
-> ⚠️ **Permissão obrigatória na primeira abertura:** ao abrir o **VibeHKTask** pela primeira vez no iOS ou iPadOS, **toque em Permitir para "Rede Local"**. Sem essa permissão, o app não consegue encontrar o PC via UDP (`8764`) nem conectar pela rede LAN ou Tailscale.
-
----
-
-## 🙏 Créditos & Agradecimentos
-
-O **VibeHKTask** só existe graças à comunidade open-source que construiu a base do streaming moderno:
-
-- **[Moonlight](https://github.com/moonlight-stream)** (`moonlight-common-c` & `moonlight-ios`) — protocolo cliente, transporte RTSP/ENet, entrada remota e decodificação de baixa latência (`MoonlightCore`).
-- **[Sunshine](https://github.com/LizardByte/Sunshine)** (LizardByte) — o servidor open-source que deu origem a todo esse ecossistema.
-- **[Apollo](https://github.com/ClassicOldSong/Apollo)** (ClassicOldSong) — display virtual integrado, controle de permissões por cliente e base dos forks modernos.
-- **[Vibepollo](https://github.com/Nonary/Vibepollo)** (Nonary & contribuidores) — evolução do host no Windows com display virtual sob demanda, RTX HDR e otimizações de baixa latência.
-- **[Opus](https://opus-codec.org/)** (Xiph.Org Foundation), **[ENet](http://enet.bespin.org/)** (Lee Salzman) e **[OpenSSL](https://www.openssl.org/)**.
+> ⚠️ **Required permission on first launch:** when opening **VibeHKTask** for the first time on iOS or iPadOS, **tap Allow for "Local Network"**. Without this permission, the app cannot discover your PC via UDP (`8764`) or connect over LAN or Tailscale.
 
 ---
 
-## 👤 Autor & Licença
+## 🙏 Credits & Acknowledgments
 
-Desenvolvido por **Reinaldo Lopes** ([@Thiefxhunter](https://github.com/Thiefxhunter)).  
-Distribuído sob a licença **BSD 3-Clause**.
+**VibeHKTask** is made possible by the open-source community that built the foundation of modern game streaming:
+
+- **[Moonlight](https://github.com/moonlight-stream)** (`moonlight-common-c` & `moonlight-ios`) — client protocol, RTSP/ENet transport, remote input, and low-latency decoding (`MoonlightCore`).
+- **[Sunshine](https://github.com/LizardByte/Sunshine)** (LizardByte) — the open-source server that started this entire ecosystem.
+- **[Apollo](https://github.com/ClassicOldSong/Apollo)** (ClassicOldSong) — integrated virtual display, per-client permissions, and foundation for modern forks.
+- **[Vibepollo](https://github.com/Nonary/Vibepollo)** (Nonary & contributors) — Windows host evolution with on-demand virtual display, RTX HDR, and low-latency optimizations.
+- **[Opus](https://opus-codec.org/)** (Xiph.Org Foundation), **[ENet](http://enet.bespin.org/)** (Lee Salzman), and **[OpenSSL](https://www.openssl.org/)**.
+
+---
+
+## 👤 Author & License
+
+Developed by **Reinaldo Lopes** ([@Thiefxhunter](https://github.com/Thiefxhunter)).  
+Distributed under the **BSD 3-Clause** license.
