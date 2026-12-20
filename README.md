@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="screenshots/banner-showcase.png" alt="VibeHKTask v0.0.3 — Multi-Device Liquid Glass Showcase" width="100%" />
+  <img src="screenshots/banner-showcase.png" alt="VibeHKTask v0.0.7 — Multi-Device Liquid Glass Showcase" width="100%" />
 </p>
 
 <h1 align="center">VibeHKTask</h1>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-0.0.3-00d4ff?style=flat-square" alt="Version 0.0.3" />
+  <img src="https://img.shields.io/badge/Version-0.0.7-00d4ff?style=flat-square" alt="Version 0.0.7" />
   <img src="https://img.shields.io/badge/Platforms-iOS%2026%20%7C%20iPadOS%2026%20%7C%20macOS%2026%20%7C%20watchOS-blue?style=flat-square" alt="Platforms" />
   <img src="https://img.shields.io/badge/UI-SwiftUI%20Liquid%20Glass-7c3aed?style=flat-square" alt="SwiftUI Liquid Glass" />
   <img src="https://img.shields.io/badge/Streaming-Vibepollo%20%2B%20MoonlightCore-10b981?style=flat-square" alt="Vibepollo + MoonlightCore" />
@@ -20,7 +20,7 @@
 
 <p align="center">
   <a href="./screenshots"><strong>📸 Explorar Galeria Completa de Screenshots (iPhone • iPad • macOS • watchOS)</strong></a> •
-  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.3"><strong>⬇️ Download v0.0.3</strong></a> •
+  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.7"><strong>⬇️ Download v0.0.7</strong></a> •
   <a href="./CHANGELOG.md"><strong>📋 Changelog</strong></a>
 </p>
 
@@ -34,7 +34,7 @@ Enquanto um cliente Moonlight tradicional serve apenas para abrir uma tela de v�
 - **Telemetria em Tempo Real (Hub & In-Game)**: acompanhe FPS, frametime, CPU, GPU, VRAM, temperatura, consumo (W / clock) e espaço livre de cada disco do Windows — tanto no dashboard quanto no pill discreto sobre o jogo.
 - **Controle de Mídia + Dynamic Island / Central de Controle**: controle Spotify e reprodutores do Windows (play/pause, faixas, progresso, volume e capa do álbum) diretamente pela **Central de Controle, Tela de Bloqueio e Dynamic Island do iOS**.
 - **Trackpad Remoto & Teclado 123 (120 Hz ProMotion)**: use o iPhone ou iPad como mouse e teclado do PC mesmo **fora** de uma sessão de stream, com gestos completos (arrastar janelas com 2 toques ou segurar curto, segurar parado para clique direito, rolagem com 2 dedos e atalhos como `Esc` e `Ctrl+Alt+Del`).
-- **Companion no Apple Watch**: monitore o status do PC e acione comandos rápidos direto do pulso.
+- **Companion no Apple Watch (`VibeHTaskWatch`)**: monitore o status do PC e acione comandos rápidos direto do pulso.
 - **Energia, Rede & Alertas**: Wake-on-LAN integrado, Bloquear Tela do Windows, Reiniciar/Desligar com confirmação e alertas automáticos de picos de CPU/RAM e atualizações do Host.
 
 ### 2. Automação inteligente do Vibepollo (zero fricção)
@@ -44,9 +44,9 @@ Enquanto um cliente Moonlight tradicional serve apenas para abrir uma tela de v�
 - **Autenticação Única & Rota Híbrida (`LAN → Tailscale`)**: descoberta automática via UDP (`8764`) por `instanceId` (imune a mudanças de IP DHCP), alternância transparente entre Wi-Fi local e Tailscale fora de casa sobre HTTPS/TLS, e retomar stream em 1 toque apontando sempre para o jogo ativo no Host.
 
 ### 3. Experiência Nativa Apple Liquid Glass (120 Hz)
-- **Navegação Multi-Tela iOS 26 + Bento Liquid Glass**: 5 abas dedicadas (`Início`, `Stream`, `Controle`, `Mídia` e `Sistema`) com barra inferior nativa iOS 26 (minimização ao rolar e acessório inferior para Stream/Mídia), seletor de categorias com arraste contínuo e expansão uniforme, player de mídia full-bleed em degradê e telas de Sistema 100% em cards Bento translúcidos.
+- **Navegação Multi-Tela iOS 26 + Bento Liquid Glass**: 5 abas dedicadas (`Início`, `Stream`, `Controle`, `Mídia` e `Sistema`) com `TabView` nativo iOS 26 (minimização ao rolar e acessório inferior para Stream/Mídia), seletor de categorias com arraste contínuo e expansão uniforme, player de mídia full-bleed em degradê e telas de Sistema 100% em cards Bento translúcidos.
 - **HUD Ocultável em 3 Estados + Botão Flutuante Reposicionável**: oculte a barra superior mantendo o controle Xbox ativo, arraste o botão translúcido para qualquer canto da tela ou oculte tudo 100% (revelando por arraste lateral, gesto de 3 dedos no iOS/iPadOS ou `Option+H` / borda superior no Mac).
-- **Controle Xbox Virtual Multitouch**: botões translúcidos com resposta instantânea para segurar e combinar múltiplos comandos ao mesmo tempo, com layout ergonômico em 3 linhas no iPhone Portrait e respeito automático à *safe area* / notch no Landscape.
+- **Controle Xbox Virtual Multitouch**: botões translúcidos com resposta instantânea UIKit para segurar e combinar múltiplos comandos ao mesmo tempo, com layout ergonômico em 3 linhas no iPhone Portrait e respeito automático à *safe area* / notch no Landscape.
 - **Modo Fullscreen Travado no macOS**: abre o stream em tela cheia ocultando a barra do Hub, bloqueia arrastes acidentais da janela, alinha o cursor 1:1 ocultando o ponteiro duplicado do Mac e renderiza na escala Retina nativa (`3600×2338`) sem fila de frames.
 - **Entrada Privilegiada (UAC & Tela de Bloqueio)**: toque direto, trackpad, rolagem e teclado dentro do stream funcionam inclusive na tela de logon (`Winlogon`) e avisos de administrador do Windows.
 
@@ -70,29 +70,54 @@ Enquanto um cliente Moonlight tradicional serve apenas para abrir uma tela de v�
 
 ---
 
+## Arquitetura do Projeto
+
+```text
+VibeHKTask/
+├── VibeHTask/                  # App principal iOS / iPadOS / macOS (SwiftUI + Liquid Glass)
+│   ├── Models/                 # HostModels, StreamClientConfig, AppReleaseNotes
+│   ├── Services/               # TrainerClient, TrainerHubStore, HostDiscoveryService, NowPlayingSystemBridge
+│   └── Views/                  # TrainerHubView, StreamSessionView, StreamGamesCatalogView, TrackpadView, etc.
+├── VibeHTaskWatch/             # Companion app watchOS
+├── Packages/MoonlightCore/     # Pacote Swift + CMoonlightCommon (moonlight-common-c, VideoToolbox, Opus)
+├── docs/                       # Banner e documentação
+├── screenshots/                # Capturas de tela (iPhone, iPad, macOS, watchOS) e showcase
+├── CHANGELOG.md                # Histórico completo de mudanças
+└── VibeHTask.xcodeproj         # Projeto Xcode
+```
+
+---
+
 ## Requisitos
 
 - **iOS / iPadOS**: `26.0+`
 - **macOS**: `26.0+`
-- **watchOS**: Companion embarcado no app iOS
+- **Xcode**: `26.0+`
 - **Host**: [VibeHKTask Host](https://github.com/Thiefxhunter/VibeHKTask-Host) rodando no Windows com Vibepollo configurado.
 
 ---
 
 ## Executáveis & Releases
 
-Os binários pré-compilados da versão **v0.0.3** estão disponíveis na aba **[Releases](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.3)**:
-- `VibeHKTask-macOS-v0.0.3.zip` — Aplicativo macOS
-- `VibeHKTask-iOS-v0.0.3.ipa` — Pacote iOS / iPadOS (com Companion watchOS embarcado)
+Os binários pré-compilados da versão **v0.0.7** estão disponíveis no repositório de **[Releases](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.7)**:
+- `VibeHKTask-macOS-v0.0.7.zip` — Aplicativo macOS
+- `VibeHKTask-iOS-v0.0.7.ipa` — Pacote iOS / iPadOS (com Companion watchOS embarcado)
 
 ---
 
-## Como Instalar
+## Como Compilar
 
-1. **macOS (`VibeHKTask-macOS-v0.0.3.zip`)**:
-   - Baixe o `.zip` na aba **[Releases](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.3)**, extraia e mova `VibeHKTask.app` para `/Applications`.
-2. **iOS / iPadOS (`VibeHKTask-iOS-v0.0.3.ipa`)**:
-   - Baixe o `.ipa` na aba **[Releases](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.3)** e instale via AltStore / SideStore / TrollStore / Sideloadly ou Apple Configurator.
+```bash
+git clone https://github.com/Thiefxhunter/VibeHKTask.git
+cd VibeHKTask
+open VibeHTask.xcodeproj
+```
+
+Ou via linha de comando:
+
+```bash
+xcodebuild -project VibeHTask.xcodeproj -scheme VibeHTask -configuration Release -destination "generic/platform=iOS" build
+```
 
 ---
 
@@ -100,7 +125,7 @@ Os binários pré-compilados da versão **v0.0.3** estão disponíveis na aba **
 
 O **VibeHKTask** só é possível graças ao trabalho incrível da comunidade open-source. Nosso agradecimento especial aos criadores e mantenedores dos projetos que tornam este ecossistema realidade:
 
-- **[Moonlight](https://github.com/moonlight-stream)** (`moonlight-common-c` & `moonlight-ios`) — pelo protocolo cliente open-source, transporte RTSP/ENet, entrada remota e base técnica de streaming de baixa latência.
+- **[Moonlight](https://github.com/moonlight-stream)** (`moonlight-common-c` & `moonlight-ios`) — pelo protocolo cliente open-source, transporte RTSP/ENet, entrada remota e base técnica de streaming de baixa latência (`Packages/MoonlightCore`).
 - **[Sunshine](https://github.com/LizardByte/Sunshine)** (LizardByte) — pelo servidor open-source de game streaming que serve de fundação para todo o ecossistema moderno de streaming local/remoto.
 - **[Apollo](https://github.com/ClassicOldSong/Apollo)** (ClassicOldSong) — pelas inovações de display virtual integrado, gerenciamento de permissões por cliente e base direta para forks modernos.
 - **[Vibepollo](https://github.com/Nonary/Vibepollo)** (Nonary & contribuidores) — pela evolução do host com display virtual sob demanda, automação de RTX HDR, otimizações de baixa latência e recursos avançados de streaming no Windows.

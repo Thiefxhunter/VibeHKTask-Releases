@@ -4,6 +4,86 @@ Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) es
 
 ---
 
+## [0.0.7] - 2026-12-20 (Build 7)
+
+Correção de responsividade no **modo mouse indireto** e fluidez no **botão flutuante do HUD** durante o stream.
+
+### Corrigido
+- **Modo Mouse Indireto (`StreamSessionView` / `VideoLayerHostUIView`)**:
+  - Ao clicar e segurar por `0,18s`, o botão esquerdo (`onMouseButton(true, 1)`) é acionado imediatamente com feedback tátil e cancela o timer de clique direito (`0,50s`), permitindo selecionar vários ícones sem atraso nem bloqueio.
+- **Botão Flutuante do HUD (`FloatingHUDRevealButtonView`)**:
+  - Isolado em subview própria com `coordinateSpace` fixo (`.named("StreamHUDRevealSpace")`), transação sem animação implícita durante o arraste e remoção de `.contextMenu` concorrente — eliminando ghosting e travamentos ao mover o ícone de olho.
+
+---
+
+## [0.0.6] - 2026-12-20 (Build 6)
+
+Correção de estabilidade nas animações de **abertura (Splash)** e **botões de refresh**.
+
+### Corrigido
+- **Botões de Refresh (`VibeRefreshSpinIcon`)**:
+  - Substituído o loop em `Task` (que capturava `isSpinning` por valor e causava giro contínuo infinito) por `TimelineView(.animation(paused: !isAnimating))` controlado via `@State`, girando a `0,42 s/volta` em 120 Hz apenas durante a atualização e funcionando corretamente também nos botões circulares Liquid Glass da aba **Mídia**.
+- **Animação de Abertura (`AppSplashOverlayView`)**:
+  - Removida a montagem antecipada das 5 abas durante o giro inicial da splash, mantendo a Main Thread livre para o anel girar a 120 Hz sem travar até a transição.
+
+---
+
+## [0.0.5] - 2026-12-20 (Build 5)
+
+Atualização focada em **fluidez real a 120 Hz (ProMotion)**, **animação de giro ágil em todos os botões de refresh** e **abertura contínua sem tela parada**. Compatível com **VibeHKTask-Host `v1.4.0+`**.
+
+### Melhorado
+- **Fluidez ProMotion 120 Hz em iOS, iPadOS e macOS**:
+  - Adicionado `CADisableMinimumFrameDurationOnPhone = true` em `Info.plist` para liberar 120 Hz nativos no iPhone.
+  - Eliminados re-renders por pixel de `ContentView` durante o scroll (`ScrollReactiveModifiers` agora propaga apenas transições discretas `isAtTop`/`isCollapsed` e usa `.visualEffect` no header).
+  - Adicionado cache em memória thread-safe (`OSAllocatedUnfairLock`) em `KeychainTokenStore`, eliminando XPC síncrono (`SecItemCopyMatching`) na Main Thread durante `View.body`.
+  - Reduzido overdraw de GPU: `AmbientGamingBackdrop` fixo e rasterizado com `.drawingGroup()`, sombra de `VibeGlassCardModifier` restrita à forma de fundo, substituição de `TimelineView` 30 Hz por 1 Hz em `NowPlayingMediaCard`, remoção do `.blur(radius: 64)` em tempo real na aba Mídia e remoção de `.animation` em containers raiz.
+  - Movidos decodificação/downsampling de imagens (`AuthenticatedHostImage`, `MediaArtworkLoader`, `CurrentGamePresenceCard`), JSON decoding de polls (`TrainerHubStore`), envio Watch (`WatchSyncBridge`) e cálculo coalescido do trackpad (`TrackpadMoveDispatcher`) para fora de `@State` / Main Thread, além de `AVAudioSession` e `MPNowPlayingInfoCenter` sob demanda em `NowPlayingSystemBridge`.
+- **Animação de Giro Rápida nos Botões de Refresh**:
+  - Criado `VibeRefreshSpinIcon` com rotação contínua de `0,42 s/volta` em 120 Hz, aplicado em todos os botões de atualizar e sincronizar (`TrainerHubView`, `StreamGamesCatalogView`, `StreamingControlCard`, `NowPlayingMediaCard`, `TelemetryDashboardView`, `HubNetworkGlassView`, `NotificationsCenterSheet`, `ClipboardSyncSheet`, `ConnectedDevicesSheet`, `DebugMenuSheet` e `ContentView`).
+
+### Corrigido
+- **Animação de Abertura (`AppSplashOverlayView`)**:
+  - Corrigida captura estática de `isLoadingFinished` usando `@Binding`, evitando espera fixa até o timeout de `4,5 s` após o carregamento concluir.
+  - Removida a pausa antecipada do `TimelineView` e sleeps mortos antes da saída: o anel gira continuamente até o final do crossfade (`isExiting`) para a tela inicial já pré-montada nos bastidores.
+
+---
+
+## [0.0.4] - 2026-12-20 (Build 4)
+
+Revisão e refatoração completa de UI/UX **SwiftUI Liquid Glass 26** em todas as plataformas suportadas (**iPhone Portrait/Landscape**, **iPad Portrait/Landscape**, **macOS Hub & Fullscreen travado** e **Companion watchOS**), acompanhada da **Área de Transferência bidirecional** (`/api/clipboard`) e validação visual real em simulador e Xcode Previews. Compatível com **VibeHKTask-Host `v1.4.0+`**.
+
+### Adicionado
+- **Área de Transferência Bidirecional (`/api/clipboard`)**:
+  - Novo `ClipboardSyncService` e `ClipboardSyncSheet` para envio/recebimento de texto, imagens e arquivos entre iOS/iPadOS/macOS e o Host Windows (com `Cache-Control: no-store` e limites de 2/10/25 MB).
+- **Design System Centralizado (`VibeDesignTokens`, `VibeHostUIState` & `WatchDesignTokens`)**:
+  - Escala unificada de raios (`12/16/22/28 pt`), espaçamentos (`4/8 pt`), sombras contidas (`<= 0.14`), hitboxes mínimos `>= 44×44 pt` (`.vibeMinTouchTarget()`) e helper `VibeHostUIState` garantindo higiene de estado offline / HTTP `401` em todo o app.
+  - `WatchGlassContainer` (`GlassEffectContainer`) e `.watchGlassCapsule()` para o Companion watchOS 26.
+
+### Melhorado
+- **Hierarquia Liquid Glass Nativa ("Anti-IA") nas 5 Abas e Modais**:
+  - Removido vidro-sobre-vidro em `LiquidGlassCategoryPill`, `LiquidGlassBottomBar`, `NowPlayingMediaCard`, `VibeGlassCardModifier`, `inStreamKeyboardBar` e `ClipboardSyncSheet` (overlay de stream no macOS).
+  - Unificados cabeçalhos (`HubScreenHeader`), `.monospacedDigit()` em métricas/telemetria/stream, `.adaptiveMacGroupedFormBackground()` em todos os modais macOS e textos 100% em Português (Brasil).
+- **Adaptação Real por Plataforma (iPhone 375 pt, iPad Regular & macOS Desktop)**:
+  - Grids Bento de 2 colunas em largura regular para `Mídia` (player + volume lado a lado), `Rede`, `Alertas` e `Sobre`, além de deck centralizado no `TrackpadView` (`maxWidth: 820`) e alturas uniformes no catálogo de jogos (`StreamGamesCatalogView`).
+  - Ocultados controles exclusivos de toque (`Modo de Toque`, `Controles Virtuais`, `Trackpad`/`Toque Direto`) no macOS e corrigido alinhamento de switches e menus em `StreamClientSettingsView`.
+- **Companion `watchOS`**:
+  - Resolvido conflito entre `.digitalCrownRotation` e `ScrollView` no `WatchMediaView`, adicionados `accessibilityLabel` em PT-BR, Dynamic Type e tratamento unificado de `401`/`403 device_banned` sem requisições duplicadas em `WatchHubStore`.
+
+### Corrigido
+- **Higiene Offline & HTTP `401` / Banimento (`403`)**:
+  - Eliminados todos os badges, cadeados HTTPS e seleções verdes falsas quando o Host está offline, em `forceOffline` ou bloqueado em `401` (`TrainerHubView`, `ConnectionSettingsSheet`, `HostAuthSheet`, `ConnectedDevicesSheet`, `NotificationsCenterSheet`, `NowPlayingMediaCard`, `HubNetworkGlassView`, `AboutView` e `WatchNotificationsView`), além da limpeza de estado stale (`clipboard*` e `connectedDevices*`) em `TrainerHubStore`.
+- **Contraste, Vibrancy & Layout no iOS/iPadOS/macOS 26**:
+  - Corrigidos botões verde-sobre-verde e ciano-sobre-ciano em `StreamingControlCard` e truncamento do resumo de stream no iPad via `WrappingFlowLayout`.
+  - Corrigida anulação de vibrancy de `.secondary` causada por `.clipShape` antes de `.vibeGlassCard` no player `Mídia` e expansão vertical indevida de `Label` dentro de `LabeledContent` no `Form` agrupado do iPadOS 26 (`ConnectionSettingsSheet`).
+  - Corrigido alinhamento da lente de `LiquidGlassCategoryPill` no 1º frame com `GeometryReader` síncrono e separado `scrollMetricsByTab` por aba no `TabView`.
+- **Safe Areas, Controle Xbox Multitouch & macOS Fullscreen**:
+  - `floatingHUDRevealButton` e Controle Xbox em Landscape agora respeitam `safeAreaInsets` (sem colidir com Dynamic Island, notch ou home indicator), com hitboxes `>= 44×44 pt` em Portrait.
+  - Sincronizada a faixa superior de reexibição de cursor local (`topHUDHitHeight`: `58 pt` compacta / `112 pt` expandida) em `VideoLayerHostNSView` no macOS fullscreen travado.
+  - Corrigido fallback de `WatchCertificateDelegate` para exigir `!trustedHosts.isEmpty && trustedHosts.contains(host)`.
+
+---
+
 ## [0.0.3] - 2026-12-18 (Build 3)
 
 Redesign visual completo com **SwiftUI Liquid Glass & Bento** nativo para iOS/iPadOS/macOS 26+, navegação em 5 abas dedicadas, seletor interativo por arraste contínuo e nova tela de Mídia full-bleed.
