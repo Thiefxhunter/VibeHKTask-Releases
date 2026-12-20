@@ -51,15 +51,13 @@ O **VibeHKTask** não é apenas mais um cliente Moonlight. Ele trabalha em conju
 ## 🎬 Em Ação
 
 <p align="center">
-  <img src="screenshots/gifs/iphone-hub-tour.gif" alt="Tour pelas abas do VibeHKTask no iPhone" width="31%" />
-  &nbsp;
-  <img src="screenshots/gifs/ipad-multitask.gif" alt="Uso responsivo no iPad" width="31%" />
-  &nbsp;
-  <img src="screenshots/gifs/ingame-hud.gif" alt="HUD 3 estados e controle Xbox In-Game" width="31%" />
+  <img src="screenshots/gifs/iphone-hub-tour.gif" alt="Tour pelas abas do VibeHKTask no iPhone" width="38%" />
+  &nbsp;&nbsp;
+  <img src="screenshots/gifs/ipad-multitask.gif" alt="Uso responsivo no iPad" width="54%" />
 </p>
 
 <p align="center">
-  <sub><i>Esquerda: navegação nas 5 abas (Início, Stream, Controle, Mídia, Sistema) • Centro: layout responsivo no iPad • Direita: HUD de 3 estados e controle Xbox multitouch in-game</i></sub>
+  <sub><i>Esquerda: navegação nas 5 abas (Início, Stream, Controle, Mídia, Sistema) • Direita: layout responsivo no iPad</i></sub>
 </p>
 
 ---
