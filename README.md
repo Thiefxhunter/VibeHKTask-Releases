@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-0.0.8-00d4ff?style=flat-square" alt="Version 0.0.8" />
+  <img src="https://img.shields.io/badge/Version-0.0.9-00d4ff?style=flat-square" alt="Version 0.0.9" />
   <img src="https://img.shields.io/badge/Platforms-iOS%2026%20%7C%20iPadOS%2026%20%7C%20macOS%2026%20%7C%20watchOS-blue?style=flat-square" alt="Platforms" />
   <img src="https://img.shields.io/badge/UI-SwiftUI%20Liquid%20Glass-7c3aed?style=flat-square" alt="SwiftUI Liquid Glass" />
   <img src="https://img.shields.io/badge/Streaming-Vibepollo%20%2B%20MoonlightCore-10b981?style=flat-square" alt="Vibepollo + MoonlightCore" />
@@ -20,7 +20,7 @@
 
 <p align="center">
   <a href="./screenshots"><strong>📸 Explorar Galeria Completa de Screenshots (iPhone • iPad • macOS • watchOS)</strong></a> •
-  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.8"><strong>⬇️ Download v0.0.8</strong></a> •
+  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.9"><strong>⬇️ Download v0.0.9</strong></a> •
   <a href="./CHANGELOG.md"><strong>📋 Changelog</strong></a>
 </p>
 
@@ -99,9 +99,9 @@ VibeHKTask/
 
 ## Executáveis & Releases
 
-Os binários pré-compilados da versão **v0.0.8** estão disponíveis no repositório de **[Releases](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.8)**:
-- `VibeHKTask-macOS-v0.0.8.zip` — Aplicativo macOS
-- `VibeHKTask-iOS-v0.0.8.ipa` — Pacote iOS / iPadOS (com Companion watchOS embarcado)
+Os binários pré-compilados da versão **v0.0.9** estão disponíveis no repositório de **[Releases](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.9)**:
+- `VibeHKTask-macOS-v0.0.9.zip` — Aplicativo macOS
+- `VibeHKTask-iOS-v0.0.9.ipa` — Pacote iOS / iPadOS (com Companion watchOS embarcado)
 
 ---
 

@@ -4,6 +4,16 @@ Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) es
 
 ---
 
+## [0.0.9] - 2026-12-20 (Build 9)
+
+Polimento visual no **seletor de rota no macOS**.
+
+### Corrigido
+- **Seletor de Rota no macOS (`TrainerHubView`)**:
+  - Aplicados `.buttonStyle(.plain)` e `.menuIndicator(.hidden)` no `Menu` `Rota: Auto`, eliminando a borda retangular externa e o chevron duplicado do AppKit no macOS.
+
+---
+
 ## [0.0.8] - 2026-12-20 (Build 8)
 
 Melhorias de **ergonomia e precisão** na stream, na tela inicial e no **Companion watchOS**, além de correção no disparo da tela de Novidades.
