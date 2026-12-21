@@ -52,6 +52,7 @@
 | **🛡️ Entrada UAC / Winlogon** | Se bloquea en la pantalla de administrador o bloqueo | Toque, trackpad, desplazamiento y teclado siguen funcionando en UAC y en la pantalla de inicio de sesión de Windows |
 | **📡 Descubrimiento UDP `instanceId` + Ruta Híbrida** | Falla cuando cambia la IP o exige cambiar el host manualmente | Descubrimiento UDP (`8764`) inmune a DHCP y cambio transparente entre LAN y Tailscale (`Auto → LAN → Tailscale`) sobre HTTPS/TLS |
 | **⌚ Apple Watch Companion** | No existe | App nativa en Apple Watch (`VibeHTask Watch`) para estado del PC, medios, energía y accesos rápidos en la muñeca |
+| **📱 Pestaña Dedicada Dispositivos y Barra Liquid Glass de 6 Pestañas** | Ajustes dispersos o menú `More` estándar de 5 pestañas | Barra flotante Liquid Glass unificada con 6 pestañas (`Inicio`, `Stream`, `Control`, `Media`, `Dispositivos`, `Sistema`), desplazamiento ProMotion de 120 Hz, emparejamiento PIN y permisos completos de clientes Vibepollo/Host |
 
 ---
 
@@ -108,7 +109,7 @@ Descarga los archivos oficiales de la versión actual en la página de lanzamien
 
 ---
 
-### 🖥️ macOS (`VibeHKTask-macOS-v0.0.12.zip`)
+### 🖥️ macOS (`VibeHKTask-macOS-v0.0.14.zip`)
 
 1. Descarga el archivo **`VibeHKTask-macOS-v0.0.12.zip`** en la [página del lanzamiento v0.0.12](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.12).
 2. Haz doble clic en el `.zip` para extraerlo y arrastra **`VibeHTask.app`** a la carpeta **`/Applications`** (Aplicaciones).
@@ -122,7 +123,7 @@ Descarga los archivos oficiales de la versión actual en la página de lanzamien
 
 ---
 
-### 📱 iOS / iPadOS (`VibeHKTask-iOS-v0.0.12.ipa`)
+### 📱 iOS / iPadOS (`VibeHKTask-iOS-v0.0.14.ipa`)
 
 El archivo **`VibeHKTask-iOS-v0.0.12.ipa`** ya incluye la app de **Apple Watch (`VibeHTask Watch`) integrada**. Elige cualquiera de los métodos de sideload siguientes:
 

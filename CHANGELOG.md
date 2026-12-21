@@ -4,6 +4,22 @@ Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) es
 
 ---
 
+## [0.0.14] - 2026-12-21 (Build 14)
+
+Barra de navegação **Liquid Glass** de 6 abas unificada no iOS/iPadOS/macOS (sem aba `More`), correção de alinhamento do pill minimizado e otimização de fluidez **120 Hz ProMotion** no scroll e troca de abas.
+
+### Melhorado
+- **Barra de Navegação Liquid Glass de 6 Abas (`ContentView`, `LiquidGlassBottomBar`, `LiquidGlassCategoryPill`)**:
+  - iPhone e iPad agora utilizam a barra flutuante `LiquidGlassBottomBar` com todas as 6 abas (`Início`, `Stream`, `Controle`, `Mídia`, `Dispositivos`, `Sistema`), eliminando o agrupamento em `More` (`...`).
+  - Removido `.scaleEffect` sobre o container `GlassEffectContainer` no estado colapsado, substituindo por padding horizontal real para manter os 6 ícones simétricos e a lente de seleção 100% centralizada dentro da cápsula.
+- **Fluidez 120 Hz ProMotion (`ScrollReactiveModifiers`, `ContentView`, `LiquidGlassBottomBar`)**:
+  - Isolamento do estado de colapso da barra inferior (`HubChromeScrollModel` + `HubBottomChromeOverlay`) e caixa de rastreamento não-`@Observable` (`HubScrollTrackerBox`), eliminando re-renders do `ScrollView` durante o arraste.
+  - Remoção de sombras offscreen sobre `.glassEffect` vivo e remoção do `BottomGlassScrollScrim` escuro atrás da barra inferior em retrato e paisagem.
+- **Limpeza de UI (`HubSystemScreenView`)**:
+  - Removido o botão e o modal redundante de **Dispositivos** dentro da aba **Sistema**, centralizando o gerenciamento na aba dedicada **Dispositivos**.
+
+---
+
 ## [0.0.13] - 2026-12-21 (Build 13)
 
 Nova aba dedicada **Dispositivos** em **Liquid Glass** na barra de navegação principal (antes de **Sistema**) e gerenciamento completo de clientes de streaming **Vibepollo / Moonlight** e dispositivos da **API Host**.

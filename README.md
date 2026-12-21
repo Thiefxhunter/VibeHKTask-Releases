@@ -52,6 +52,7 @@
 | **🛡️ UAC / Winlogon Input** | Gets stuck on administrator prompts or lock screen | Touch, trackpad, scroll, and keyboard keep working on Windows UAC and logon screens |
 | **📡 UDP `instanceId` Discovery + Hybrid Route** | Breaks on IP change or requires manual host switching | DHCP-proof UDP (`8764`) discovery and transparent switching between LAN and Tailscale (`Auto → LAN → Tailscale`) over HTTPS/TLS |
 | **⌚ Apple Watch Companion** | Not supported | Native Apple Watch app (`VibeHTask Watch`) for PC status, media, power, and quick actions on your wrist |
+| **📱 Dedicated Devices Tab & 6-Tab Liquid Glass Bar** | Scattered client settings or standard 5-tab `More` menu | Unified floating 6-tab Liquid Glass bar (`Home`, `Stream`, `Control`, `Media`, `Devices`, `System`) with 120 Hz ProMotion scroll, PIN pairing, and full Vibepollo/Host client permissions |
 
 ---
 
@@ -108,7 +109,7 @@ Download the official release binaries from the releases page:
 
 ---
 
-### 🖥️ macOS (`VibeHKTask-macOS-v0.0.12.zip`)
+### 🖥️ macOS (`VibeHKTask-macOS-v0.0.14.zip`)
 
 1. Download **`VibeHKTask-macOS-v0.0.12.zip`** from the [v0.0.12 release page](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.12).
 2. Double-click the `.zip` to extract it and drag **`VibeHTask.app`** into **`/Applications`**.
@@ -122,7 +123,7 @@ Download the official release binaries from the releases page:
 
 ---
 
-### 📱 iOS / iPadOS (`VibeHKTask-iOS-v0.0.12.ipa`)
+### 📱 iOS / iPadOS (`VibeHKTask-iOS-v0.0.14.ipa`)
 
 The **`VibeHKTask-iOS-v0.0.12.ipa`** bundle already includes the embedded **Apple Watch (`VibeHTask Watch`)** app. Choose any sideloading method below:
 
