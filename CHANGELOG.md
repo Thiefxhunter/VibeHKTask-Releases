@@ -4,6 +4,22 @@ Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) es
 
 ---
 
+## [0.0.13] - 2026-12-21 (Build 13)
+
+Nova aba dedicada **Dispositivos** em **Liquid Glass** na barra de navegação principal (antes de **Sistema**) e gerenciamento completo de clientes de streaming **Vibepollo / Moonlight** e dispositivos da **API Host**.
+
+### Adicionado
+- **Aba Dedicada Dispositivos (`HubDevicesScreenView`, `HubScreenTab`, `ContentView`, `LiquidGlassBottomBar`)**:
+  - Nova aba `.devices` (**Dispositivos**, SF Symbol `laptopcomputer.and.iphone`, cor semântica `.blue`) na barra de navegação principal antes de **Sistema** (`TabView` no iOS/iPadOS e `LiquidGlassBottomBar` no macOS).
+  - Layout **Liquid Glass** com KPIs Bento (`Streaming`, `Ativos Recentes`, `Total Host`, `Banidos`), filtro rápido (`Todos`, `Streaming`, `API Host`), cartão de pareamento por PIN (`POST /api/stream/pin` com `pin` e `name` opcional) e grid responsivo de 2 colunas no iPad e macOS.
+- **Gerenciamento Completo de Clientes Vibepollo / Moonlight (`HostModels`, `TrainerHubStore`, `TrainerClient`, `ConnectedDevicesSheet`)**:
+  - Decodificação resiliente de `GET /api/stream/clients` (`named_certs`) com preservação sem perdas (`JSONValue`) de `do`, `undo`, `config_overrides`, `hdr_profile`, `output_name_override`, `virtual_display_mode`, `virtual_display_layout` e `enable_legacy_ordering`.
+  - Ações rápidas: Habilitar/Desabilitar (`POST /api/stream/clients/update`), Desconectar (`POST /api/stream/clients/disconnect`), Desparear (`POST /api/stream/clients/unpair`), Desparear Todos (`POST /api/stream/clients/unpair-all`) e sheet **Permissões & Opções** com edição de `name`, `display_mode`, bitmask `perm` (`uint32`) e flags booleanas.
+- **Ícones SF Symbols por Dispositivo (`DeviceIconResolver`)**:
+  - Resolução automática de ícones (`applewatch`, `ipad`, `iphone`, `visionpro`, `appletv`, `gamecontroller`, `desktopcomputer`, `laptopcomputer`) para clientes de streaming e dispositivos da API Host.
+
+---
+
 ## [0.0.12] - 2026-12-20 (Build 12)
 
 Correções críticas para o **Trackpad Remoto** no iPhone/iPad e para a **sessão de stream em fullscreen no macOS**.
