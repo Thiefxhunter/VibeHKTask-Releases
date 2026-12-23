@@ -4,6 +4,23 @@ Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) es
 
 ---
 
+## [0.0.15] - 2026-12-22 (Build 15)
+
+Persistência inteligente da sessão de stream em segundo plano (30s de tolerância) e botão **Reconectar** contextual na própria tela de stream.
+
+### Adicionado
+- **Botão Reconectar na Tela de Stream (`StreamSessionView`)**:
+  - Novo overlay **Liquid Glass** (`disconnectedOverlay` / `failedOverlay`) com o botão proeminente **Reconectar** e **Voltar aos Jogos**, exibido exclusivamente quando a conexão cai (`wasDisconnectedByHost` / `.failed`) ou quando o app retorna após expirar o tempo limite em segundo plano (`.stopped`).
+  - O app não expulsa mais o usuário da tela de stream em caso de queda de conexão.
+
+### Melhorado
+- **Persistência em Segundo Plano & Barra de Status (`StreamSessionView`, `MoonlightSession`, `VideoToolboxRenderer`, `OpusAudioRenderer`)**:
+  - Puxar a barra de status, Central de Notificações ou Central de Controle (`.inactive`) não desconecta mais a sessão; apenas solta botões virtuais pressionados para evitar comandos presos.
+  - Ao ir para `.background`, o iOS inicia uma `UIBackgroundTaskIdentifier` com tolerância de 30 segundos, pausa o enfileiramento de frames no `AVSampleBufferDisplayLayer` (`setInBackground(true)`) e mantém a conexão e o áudio ativos.
+  - Ao retornar ao app dentro da janela de 30 segundos, `resumeFromBackground()` faz flush no renderer se necessário, solicita um IDR keyframe imediato (`LiRequestIdrFrame()`) e reativa o áudio (`resumeIfNeeded()`).
+
+---
+
 ## [0.0.14] - 2026-12-21 (Build 14)
 
 Barra de navegação **Liquid Glass** de 6 abas unificada no iOS/iPadOS/macOS (sem aba `More`), correção de alinhamento do pill minimizado e otimização de fluidez **120 Hz ProMotion** no scroll e troca de abas.
