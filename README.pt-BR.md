@@ -98,7 +98,7 @@ O **VibeHKTask** não é apenas mais um cliente Moonlight. Ele trabalha em conju
 - **iPhone / iPad**: iOS / iPadOS `26.0+`
 - **Mac**: macOS `26.0+` (Apple Silicon ou Intel)
 - **Apple Watch** *(opcional)*: watchOS `26.0+` (instalado automaticamente junto com o app de iPhone)
-- **PC Windows**: **[VibeHKTask-Host](https://github.com/Thiefxhunter/VibeHKTask-Host)** rodando no Windows com o **Vibepollo** configurado
+- **PC Windows**: **[VibeHKTask-Host](https://github.com/Thiefxhunter/VibeHKTask-Host)** rodando no Windows.
 
 ---
 
