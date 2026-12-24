@@ -1,12 +1,18 @@
 # Changelog — VibeHKTask
 
-Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) estão documentadas neste arquivo.
+Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS, watchOS e Windows) estão documentadas neste arquivo.
 
 ---
 
 ## [0.0.18] - 2026-12-24 (Build 18)
 
-Correções definitivas na posse do controle físico (**HUD ↔ CoverFlow**), **auto-scroll horizontal no HUD**, **modo híbrido Touch ↔ Controle**, **navegação espacial 2D uniforme** (zero pulo para `✕` no topo) e **redesign 100% Liquid Glass** da marcação de foco/seleção (proibindo definitivamente wireframe/linha seca).
+Correções definitivas na posse do controle físico (**HUD ↔ CoverFlow**), **auto-scroll horizontal no HUD**, **modo híbrido Touch ↔ Controle**, **navegação espacial 2D uniforme** (zero pulo para `✕` no topo), **redesign 100% Liquid Glass** da marcação de foco/seleção e **lançamento do Cliente Nativo Windows (WinUI 3 / .NET 9 + MoonlightCoreWin)**.
+
+### Adicionado (Windows Native Client)
+- **Cliente Nativo Windows 11 (`VibeHKTask-Windows-Setup-v0.0.18.exe`)**:
+  - Paridade 1:1 com o app macOS/iOS em **WinUI 3 + .NET 9 + Win2D (`AmbientGamingBackdrop` 4 camadas)** e motor nativo C++ **`MoonlightCoreWin.dll`** (Direct3D 11 / DXGI Flip Model + HDR10 PQ Rec.2020).
+  - **6 Abas + Barra Flutuante Liquid Glass (`LiquidGlassBottomBar`)**: Início (Bento Grid 2 colunas + Telemetria ao vivo), Stream (Catálogo 2:3 + CoverFlow 3D em leque com áudio ambiente e SFX), Controle (Trackpad 120 Hz + Teclado 123 + Analógico Gamepad), Mídia (Capa SMTC + Seek + Volume CoreAudio), Dispositivos (KPIs + PIN + Permissões Bitmask) e Sistema (Telemetria, Rede/WoL, Alertas, Sobre + Localização dinâmica em `pt-BR`, `en-US` e `es-ES`).
+  - **Suporte Completo a Gamepads (`XInput` + `Windows.Gaming.Input`)**, descoberta UDP `8764`, TLS TOFU, DPAPI Credential Store e **Menu Debug Completo** (8 seções, Live Terminal PowerShell/CMD, JSON Inspector e Simulações).
 
 ### Melhorado
 - **Foco por Controle 100% Liquid Glass (`LiquidGlassModifiers`, `StreamClientSettingsView`, `StreamSessionView`)**:
