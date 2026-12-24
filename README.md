@@ -12,13 +12,13 @@
 <h1 align="center">VibeHKTask</h1>
 
 <p align="center">
-  <strong>Native Apple client (iOS • iPadOS • macOS • watchOS) and Companion App for Windows PC with Vibepollo + MoonlightCore</strong>
+  <strong>Native Client (iOS • iPadOS • macOS • watchOS • Windows) and Companion App for Windows PC with Vibepollo + MoonlightCore</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.18"><img src="https://img.shields.io/badge/Version-0.0.18-00d4ff?style=flat-square" alt="Version 0.0.18" /></a>
-  <img src="https://img.shields.io/badge/Platforms-iOS%2026%20%7C%20iPadOS%2026%20%7C%20macOS%2026%20%7C%20watchOS-blue?style=flat-square" alt="Platforms" />
-  <img src="https://img.shields.io/badge/UI-SwiftUI%20Liquid%20Glass-7c3aed?style=flat-square" alt="SwiftUI Liquid Glass" />
+  <img src="https://img.shields.io/badge/Platforms-iOS%2026%20%7C%20iPadOS%2026%20%7C%20macOS%2026%20%7C%20watchOS%20%7C%20Windows%2011-blue?style=flat-square" alt="Platforms" />
+  <img src="https://img.shields.io/badge/UI-SwiftUI%20%26%20WinUI%203%20Liquid%20Glass-7c3aed?style=flat-square" alt="Liquid Glass" />
   <img src="https://img.shields.io/badge/Streaming-Vibepollo%20%2B%20MoonlightCore-10b981?style=flat-square" alt="Vibepollo + MoonlightCore" />
   <a href="https://github.com/Thiefxhunter/VibeHKTask-Host"><img src="https://img.shields.io/badge/Host-VibeHKTask--Host-f59e0b?style=flat-square" alt="VibeHKTask Host" /></a>
   <img src="https://img.shields.io/badge/License-BSD%203--Clause-lightgrey?style=flat-square" alt="License" />
@@ -107,12 +107,20 @@ Launch **VibeHKTask** with a physical controller connected and it opens straight
 | :---: | :---: |
 | <img src="screenshots/macos-home.png" alt="macOS Hub Liquid Glass" width="540" /> | <img src="screenshots/watchos-home.png" alt="watchOS Companion" width="190" /> |
 
+### Windows (WinUI 3 + Win2D Liquid Glass)
+| Windows Hub | Windows CoverFlow 3D |
+| :---: | :---: |
+| <img src="screenshots/windows-home.png" alt="Windows Hub Liquid Glass" width="440" /> | <img src="screenshots/windows-coverflow.png" alt="Windows CoverFlow 3D" width="440" /> |
+| **Windows Media** | **Windows Control (120 Hz)** |
+| <img src="screenshots/windows-media.png" alt="Windows Media" width="440" /> | <img src="screenshots/windows-control.png" alt="Windows Control" width="440" /> |
+
 ---
 
 ## 📋 Requirements
 
 - **iPhone / iPad**: iOS / iPadOS `26.0+`
 - **Mac**: macOS `26.0+` (Apple Silicon or Intel)
+- **Windows Client**: Windows `10 / 11` (x64)
 - **Apple Watch** *(optional)*: watchOS `26.0+` (automatically installed alongside the iPhone app)
 - **Windows PC**: **[VibeHKTask-Host](https://github.com/Thiefxhunter/VibeHKTask-Host)** running on Windows with **Vibepollo** configured
 
@@ -122,6 +130,14 @@ Launch **VibeHKTask** with a physical controller connected and it opens straight
 
 Download the official release binaries from the releases page:
 👉 **[VibeHKTask Releases — v0.0.18](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.18)**
+
+---
+
+### 🪟 Windows (`VibeHKTask-Windows-Setup-v0.0.18.exe`)
+
+1. Download **`VibeHKTask-Windows-Setup-v0.0.18.exe`** from the [v0.0.18 release page](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.18).
+2. Run the installer (self-contained WinUI 3 + .NET 9 + `MoonlightCoreWin.dll`, no extra runtime setup required).
+3. Launch **VibeHKTask** from the Desktop or Start Menu shortcut — UDP (`8764`) auto-discovery finds your Host automatically and prompts TOFU confirmation for self-signed HTTPS certificates.
 
 ---
 
