@@ -98,7 +98,7 @@
 - **iPhone / iPad**: iOS / iPadOS `26.0+`
 - **Mac**: macOS `26.0+` (Apple Silicon o Intel)
 - **Apple Watch** *(opcional)*: watchOS `26.0+` (instalado automáticamente junto con la app de iPhone)
-- **PC Windows**: **[VibeHKTask-Host](https://github.com/Thiefxhunter/VibeHKTask-Host)** ejecutándose en Windows con **Vibepollo** configurado
+- **PC Windows**: **[VibeHKTask-Host](https://github.com/Thiefxhunter/VibeHKTask-Host)** ejecutándose en Windows.
 
 ---
 
