@@ -6,10 +6,10 @@ Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) es
 
 ## [0.0.18] - 2026-12-24 (Build 18)
 
-Correções definitivas na posse do controle físico (**HUD ↔ CoverFlow** e **Stream → Trainer**), **auto-scroll horizontal no HUD**, **modo híbrido Touch ↔ Controle**, **navegação espacial 2D uniforme** (zero pulo para `✕` no topo) e **redesign 100% Liquid Glass** da marcação de foco/seleção (proibindo definitivamente wireframe/linha seca).
+Correções definitivas na posse do controle físico (**HUD ↔ CoverFlow**), **auto-scroll horizontal no HUD**, **modo híbrido Touch ↔ Controle**, **navegação espacial 2D uniforme** (zero pulo para `✕` no topo) e **redesign 100% Liquid Glass** da marcação de foco/seleção (proibindo definitivamente wireframe/linha seca).
 
 ### Melhorado
-- **Foco por Controle 100% Liquid Glass (`LiquidGlassModifiers`, `StreamClientSettingsView`, `StreamTrainerQuickMenuOverlay`, `TrainerSidebarView`, `StreamSessionView`)**:
+- **Foco por Controle 100% Liquid Glass (`LiquidGlassModifiers`, `StreamClientSettingsView`, `StreamSessionView`)**:
   - Redesign completo de `VibeControllerFocusModifier` com 3 estilos nativos (`VibeControllerFocusStyle`: `.glassRow`, `.glassCard` e `.glassCapsule`): material/vidro translúcido, wash delicado, sheen especular superior, halo difuso suave e borda refrativa ultrafina (`<= 0.85 pt`).
   - Padding/respiro unificado (`10×8 pt`) nas linhas de configuração (`Resolução`, `Taxa de Quadros`, `Bitrate`, `Codec de Vídeo`, etc.) e cabeçalho/rodapé full-bleed em iPhone Landscape.
   - Regra permanente registrada em `GEMINI.md`, `ui-liquid-glass-audit/SKILL.md` e como gate bloqueante em `qa-contract-and-ui-gates/SKILL.md`.
@@ -18,34 +18,30 @@ Correções definitivas na posse do controle físico (**HUD ↔ CoverFlow** e **
   - Remoção de botões `✕` / `Fechar` de cabeçalho das listas navegáveis em todas as sheets/overlays (`B / ○` fecha todas de forma uniforme).
 
 ### Corrigido
-- **Controle Travando no CoverFlow e no Trainer ao Vir do HUD via Combo (`AppGameControllerManager`, `StreamSessionView`)**:
+- **Controle Travando no CoverFlow ao Vir do HUD via Combo (`AppGameControllerManager`, `StreamSessionView`)**:
   - `resumeFromStream()` agora sempre reanexa os handlers de UI e analog polling após teardown ou minimização; `returnToCoverFlow()`, `exitToGamesCatalog()` e `.onDisappear` limpam `"stream-hud-nav"` e chamam `clearOverlaySessionForTeardown()`.
 - **Auto-Scroll Horizontal na Barra Expandida do HUD (`StreamSessionView`)**:
-  - `ScrollViewReader` com `.id(...)` explícito em todos os 9 botões da linha 2 e `scrollTo(..., anchor: .center)` automático ao navegar para a direita/esquerda.
+  - `ScrollViewReader` com `.id(...)` explícito nos botões da linha 2 e `scrollTo(..., anchor: .center)` automático ao navegar para a direita/esquerda.
 - **Modo Híbrido Touch ↔ Controle no HUD (`StreamSessionView`)**:
   - Expandir o HUD por toque ativa automaticamente o foco de controle quando há gamepad conectado; recolher ou tocar na superfície de vídeo (`onVideoSurfaceTapWhileHUDFocused`) devolve 100% do controle ao jogo; fechar modais com `isHUDExpanded == true` preserva o foco no HUD.
-- **Tela Completa de Trainer Totalmente Navegável (`ContentView`, `TrainerSidebarView`)**:
-  - `openTrainer(_:openOptionsDirectly: true)` leva direto às opções (`.all`) no iPhone ao vir da Stream; `TrainerSidebarView` faz push real ao confirmar categoria com `A`; `trainerDetailView` usa `ControllerMenuNavigator` com colunas reais medidas via `onGeometryChange` e auto-scroll.
-- **Truncamento & Alinhamento (`StreamTrainerQuickMenuOverlay`, `ControllerPromptBar`, `StreamSessionView`)**:
-  - Rótulos concisos em `ControllerPromptItem.quickTrainer` e botão `Abrir Trainer Completo` sem truncamento; `topHUDHitHeight` expandido sincronizado para `124 pt` no macOS.
+- **Alinhamento do HUD no macOS (`StreamSessionView`)**:
+  - `topHUDHitHeight` expandido sincronizado para `124 pt` no macOS.
 
 ---
 
 ## [0.0.17] - 2026-12-24 (Build 17)
 
-Navegação **100% controller-friendly** em todos os menus e sheets, **combo universal de controle** para invocar e navegar o HUD da stream (mesmo oculto), botão **`CoverFlow`** no HUD, atalho roxo + **menu rápido suspenso de Trainers** configurável (`★`) com retorno instantâneo à stream, **cache persistente em disco** de capas com sync incremental, **áudio ambiente e SFX estilo console**, CoverFlow em leque 3D fluido e correção definitiva da rotação **Portrait ↔ Landscape**.
+Navegação **100% controller-friendly** em todos os menus e sheets, **combo universal de controle** para invocar e navegar o HUD da stream (mesmo oculto), botão **`CoverFlow`** no HUD, **cache persistente em disco** de capas com sync incremental, **áudio ambiente e SFX estilo console**, CoverFlow em leque 3D fluido e correção definitiva da rotação **Portrait ↔ Landscape**.
 
 ### Adicionado
 - **Navegação 100% por Controle em Todos os Menus & Sheets (`ControllerMenuNavigator`)**:
-  - Navegação completa (`↑/↓/←/→/A/B/X/Y/LB/RB`) em `StreamClientSettingsView`, `ConnectionSettingsSheet`, `StreamGamesCatalogView`, `StreamClientsAndPinSheet`, `StreamConfigSheet`, `ConnectedDevicesSheet`, `NotificationsCenterSheet`, `AboutView`, `WhatsNewBannerView`, `HostChangelogSheet`, `WakeOnLANSettingsSheet`, `ClipboardSyncSheet`, `DebugMenuSheet`, `HostAuthSheet`, `TrainerSidebarView` e `trainerDetailView`.
+  - Navegação completa (`↑/↓/←/→/A/B/X/Y/LB/RB`) em `StreamClientSettingsView`, `ConnectionSettingsSheet`, `StreamGamesCatalogView`, `StreamClientsAndPinSheet`, `StreamConfigSheet`, `ConnectedDevicesSheet`, `NotificationsCenterSheet`, `AboutView`, `WhatsNewBannerView`, `HostChangelogSheet`, `WakeOnLANSettingsSheet`, `ClipboardSyncSheet`, `DebugMenuSheet` e `HostAuthSheet`.
   - Precedência de prioridades (`modalBarrier = 90` → `modalContent = 110` → `streamHUD = 130` → `streamOverlay = 140`), auto-scroll sincronizado e `ControllerPromptBar` contextual.
 - **Combo Universal do Controle p/ HUD da Stream (`GameControllerInputBridge`, `StreamClientConfig`)**:
   - Atalho configurável compatível com Xbox, PlayStation, Nintendo e PC/MFi: padrão **`LB + RB + Menu`** (`L1 + R1 + Options` / `L + R + +`, hold `~300 ms`), mais `L3 + R3`, `LB + RB + View/Share/Select` e `Desativado`.
   - Revela automaticamente o HUD mesmo em modo `.completelyHidden` / `.floatingButtonOnly`, envia pacote neutro para o jogo (evitando botões presos), permite navegar as 2 linhas do HUD (incluindo `Ocultar HUD`) e devolve 100% do gamepad ao jogo ao fechar.
-- **Botão `CoverFlow`, Atalho Roxo `Trainer` & Menu Rápido Suspenso na Stream (`StreamSessionView`, `StreamTrainerQuickMenuOverlay`, `TrainerQuickShortcutsStore`)**:
+- **Botão `CoverFlow` no HUD da Stream (`StreamSessionView`)**:
   - Botão `CoverFlow` substituindo `Início` no HUD da stream (retorna ao CoverFlow focado no jogo atual).
-  - Quando **Trainers** está habilitado no menu Debug (`isTrainerFeaturesEnabled`), o HUD exibe o botão roxo Liquid Glass `Trainer` (texto/ícone roxos em repouso e preenchimento roxo apenas ao pressionar/aberto), abrindo um painel suspenso compacto com os atalhos fixados (`★`) por jogo.
-  - Fluxo `Abrir Trainer Completo` preserva a stream pausada (grace period de 60 s) com botão **`Retornar à Stream`** em `trainerDetailView` / `TrainerSidebarView` / `floatingGlassDock` (restauração em 0 ms ou reconexão automática se expirada).
 - **Áudio Ambiente no CoverFlow & Efeitos Sonoros de Console (`ConsoleAudioEngine`)**:
   - Ativos próprios embarcados em `VibeHTask/Resources/Audio/`: `coverflow_ambient.m4a` (loop suave ~34 s) e 8 efeitos `.caf` (`sfx_cover_shift`, `sfx_focus_move`, `sfx_confirm`, `sfx_back`, `sfx_menu_open`, `sfx_menu_close`, `sfx_toggle_on`, `sfx_toggle_off`).
   - `AVAudioSession` `.ambient` + `.mixWithOthers`, fade-in/fade-out automático ao abrir stream/sair do CoverFlow/background e toggles independentes + volume nas configurações.
@@ -56,15 +52,13 @@ Navegação **100% controller-friendly** em todos os menus e sheets, **combo uni
 - **CoverFlow em Leque 3D Contínuo & Fluido (`CoverFlowGamesView`)**:
   - Espaçamento compacto/negativo (`-0.14` a `-0.18 * cardWidth`), curva suave de sobreposição, `zIndex` contínuo, elevação `-6 pt` no herói, `±48°` (`perspective: 0.46`) e mola 120 Hz.
 - **Acabamento Liquid Glass & Acessibilidade**:
-  - Contraste WCAG reforçado em botões `.glassProminent` no iOS 26, hitbox `>= 44×44 pt` na estrela `★` roxa sem `Button` aninhado, `TrainerQuickProfilePicker.equatable()` e safe area restaurada no `StreamSessionView` iOS.
+  - Contraste WCAG reforçado em botões `.glassProminent` no iOS 26 e safe area restaurada no `StreamSessionView` iOS.
 
 ### Corrigido
 - **Transição Portrait ↔ Landscape (`AdaptiveLayout` + Views)**:
   - Corrigida detecção de `isLandscapePhone` / `isRegularLayout` (especialmente em `iPhone 17 Pro Max` horizontal), removidos `.animation(..., value: verticalSizeClass/horizontalSizeClass/isLandscapePhone)` conflitantes, `AnyLayout` no CoverFlow, remoção de `GeometryReader` no backdrop e re-ancoragem silenciosa de `scrolledAppID`.
 - **Snapshot Dinâmico & Concorrência (`ControllerMenuNavigator`)**:
   - Atualização dinâmica de `items` / `columnCount` em listas que mudam em tempo real e remoção de `@Sendable` redundante em closures `@MainActor` (zero warnings Swift 6).
-- **Reconexão Automática Pós-Grace Period**:
-  - Ao voltar do Trainer após expiração dos 60 s, `StreamSessionView` dispara `retryLaunchAndStream()` automaticamente.
 
 ---
 
