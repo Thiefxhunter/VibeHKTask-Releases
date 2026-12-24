@@ -122,7 +122,7 @@ Launch **VibeHKTask** with a physical controller connected and it opens straight
 - **Mac**: macOS `26.0+` (Apple Silicon or Intel)
 - **Windows Client**: Windows `10 / 11` (x64)
 - **Apple Watch** *(optional)*: watchOS `26.0+` (automatically installed alongside the iPhone app)
-- **Windows PC**: **[VibeHKTask-Host](https://github.com/Thiefxhunter/VibeHKTask-Host)** running on Windows with **Vibepollo** configured
+- **Windows PC**: **[VibeHKTask-Host](https://github.com/Thiefxhunter/VibeHKTask-Host)** running on Windows.
 
 ---
 
