@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.12"><img src="https://img.shields.io/badge/Version-0.0.12-00d4ff?style=flat-square" alt="Version 0.0.12" /></a>
+  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.19"><img src="https://img.shields.io/badge/Version-0.0.19-00d4ff?style=flat-square" alt="Version 0.0.19" /></a>
   <img src="https://img.shields.io/badge/Platforms-iOS%2026%20%7C%20iPadOS%2026%20%7C%20macOS%2026%20%7C%20watchOS-blue?style=flat-square" alt="Platforms" />
   <img src="https://img.shields.io/badge/UI-SwiftUI%20Liquid%20Glass-7c3aed?style=flat-square" alt="SwiftUI Liquid Glass" />
   <img src="https://img.shields.io/badge/Streaming-Vibepollo%20%2B%20MoonlightCore-10b981?style=flat-square" alt="Vibepollo + MoonlightCore" />
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.12"><strong>⬇️ Download v0.0.12</strong></a> •
+  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.19"><strong>⬇️ Download v0.0.19</strong></a> •
   <a href="#-instalação"><strong>📲 Guia de Instalação</strong></a> •
   <a href="#-em-ação"><strong>🎬 Em Ação</strong></a> •
   <a href="./CHANGELOG.md"><strong>📋 Changelog</strong></a>
@@ -74,7 +74,7 @@ O **VibeHKTask** não é apenas mais um cliente Moonlight. Ele trabalha em conju
 
 ## 📸 Screenshots
 
-> Todas as capturas abaixo refletem a interface **Liquid Glass** da versão **v0.0.12** em cada dispositivo.
+> Todas as capturas abaixo refletem a interface **Liquid Glass** da versão **v0.0.19** em cada dispositivo.
 
 ### iPhone
 | Início | Stream & Catálogo | In-Game (HUD & Xbox) | Mídia | Sistema & Rede |
@@ -98,20 +98,20 @@ O **VibeHKTask** não é apenas mais um cliente Moonlight. Ele trabalha em conju
 - **iPhone / iPad**: iOS / iPadOS `26.0+`
 - **Mac**: macOS `26.0+` (Apple Silicon ou Intel)
 - **Apple Watch** *(opcional)*: watchOS `26.0+` (instalado automaticamente junto com o app de iPhone)
-- **PC Windows**: **[VibeHKTask-Host](https://github.com/Thiefxhunter/VibeHKTask-Host)** rodando no Windows.
+- **PC Windows**: **[VibeHKTask-Host](https://github.com/Thiefxhunter/VibeHKTask-Host)** rodando no Windows com o **Vibepollo** configurado
 
 ---
 
 ## 📲 Instalação
 
 Baixe os arquivos oficiais da versão atual na página de releases:
-👉 **[VibeHKTask Releases — v0.0.12](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.12)**
+👉 **[VibeHKTask Releases — v0.0.19](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.19)**
 
 ---
 
 ### 🖥️ macOS (`VibeHKTask-macOS-v0.0.14.zip`)
 
-1. Baixe o arquivo **`VibeHKTask-macOS-v0.0.12.zip`** na [página da release v0.0.12](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.12).
+1. Baixe o arquivo **`VibeHKTask-macOS-v0.0.19.zip`** na [página da release v0.0.19](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.19).
 2. Dê dois cliques no `.zip` para extrair e arraste o **`VibeHTask.app`** para a pasta **`/Applications`** (Aplicativos).
 3. Como o app é distribuído fora da Mac App Store e sem notarização da Apple, o Gatekeeper pode bloquear na primeira abertura. Para liberar:
    - **Pelo Finder**: clique com o **botão direito** (ou `Control + clique`) em `/Applications/VibeHTask.app` → **Abrir** → confirme em **Abrir**. *(No macOS Sequoia/Tahoe, se aparecer apenas "Mover para o Lixo", vá em **Ajustes do Sistema → Privacidade e Segurança**, role até o aviso do `VibeHTask` e clique em **Abrir Mesmo Assim**).*
@@ -125,28 +125,28 @@ Baixe os arquivos oficiais da versão atual na página de releases:
 
 ### 📱 iOS / iPadOS (`VibeHKTask-iOS-v0.0.14.ipa`)
 
-O arquivo **`VibeHKTask-iOS-v0.0.12.ipa`** já vem com o app do **Apple Watch (`VibeHTask Watch`) embarcado**. Escolha qualquer um dos métodos de sideload abaixo:
+O arquivo **`VibeHKTask-iOS-v0.0.19.ipa`** já vem com o app do **Apple Watch (`VibeHTask Watch`) embarcado**. Escolha qualquer um dos métodos de sideload abaixo:
 
 #### Opção 1: Sideloadly (Windows ou Mac — mais simples para começar)
 1. Instale o [Sideloadly](https://sideloadly.io/) no Windows ou Mac e conecte o iPhone/iPad via cabo USB (ou Wi-Fi se já pareado).
-2. Baixe o **`VibeHKTask-iOS-v0.0.12.ipa`** e arraste-o para a janela do Sideloadly.
+2. Baixe o **`VibeHKTask-iOS-v0.0.19.ipa`** e arraste-o para a janela do Sideloadly.
 3. Digite seu **Apple ID** (conta gratuita expira a cada **7 dias**; conta Apple Developer paga vale por **1 ano**).
 4. Clique em **Start** e aguarde concluir a instalação no aparelho.
 5. No iPhone/iPad, vá em **Ajustes → Geral → Gestão de VPN e Dispositivos**, toque no seu Apple ID em *App de Desenvolvedor* e toque em **Confiar**.
 
 #### Opção 2: SideStore / AltStore (renovação automática sem PC)
 1. Configure o [SideStore](https://sidestore.io/) (recomendado — funciona direto no iPhone sem precisar de PC após o setup inicial) ou o [AltStore](https://altstore.io/) no seu aparelho.
-2. Baixe o **`VibeHKTask-iOS-v0.0.12.ipa`** no Safari / app Arquivos do iPhone ou iPad.
+2. Baixe o **`VibeHKTask-iOS-v0.0.19.ipa`** no Safari / app Arquivos do iPhone ou iPad.
 3. Abra o **SideStore** (com a VPN WireGuard/StosVPN ativa) ou **AltStore**, vá na aba **My Apps**, toque no **`+`** e selecione o `.ipa` baixado.
 4. O app será assinado e instalado direto no dispositivo, com renovação automática antes dos 7 dias.
 
 #### Opção 3: Feather (assinatura on-device com certificado próprio)
-1. Se você usa um certificado de desenvolvedor `.p12` + `.mobileprovision` próprio no [Feather](https://github.com/khcrysalis/Feather), importe o **`VibeHKTask-iOS-v0.0.12.ipa`** na biblioteca do Feather.
+1. Se você usa um certificado de desenvolvedor `.p12` + `.mobileprovision` próprio no [Feather](https://github.com/khcrysalis/Feather), importe o **`VibeHKTask-iOS-v0.0.19.ipa`** na biblioteca do Feather.
 2. Toque para assinar usando seu certificado e selecione **Install** para instalar direto no iOS/iPadOS.
 
 #### Opção 4: iLoader (Windows ou Mac)
 1. Baixe e abra o **iLoader** no seu computador com o iPhone/iPad conectado.
-2. Carregue o arquivo **`VibeHKTask-iOS-v0.0.12.ipa`**, informe as credenciais de assinatura solicitadas e inicie a instalação.
+2. Carregue o arquivo **`VibeHKTask-iOS-v0.0.19.ipa`**, informe as credenciais de assinatura solicitadas e inicie a instalação.
 3. Caso seja sua primeira assinatura com conta gratuita, ative a confiança do perfil em **Ajustes → Geral → Gestão de VPN e Dispositivos**.
 
 > ⚠️ **Permissão obrigatória na primeira abertura:** ao abrir o **VibeHKTask** pela primeira vez no iOS ou iPadOS, **toque em Permitir para "Rede Local"**. Sem essa permissão, o app não consegue encontrar o PC via UDP (`8764`) nem conectar pela rede LAN ou Tailscale.
