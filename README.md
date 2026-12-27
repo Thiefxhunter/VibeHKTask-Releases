@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.19"><img src="https://img.shields.io/badge/Version-0.0.19-00d4ff?style=flat-square" alt="Version 0.0.19" /></a>
+  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.20"><img src="https://img.shields.io/badge/Version-0.0.20-00d4ff?style=flat-square" alt="Version 0.0.20" /></a>
   <img src="https://img.shields.io/badge/Platforms-iOS%2026%20%7C%20iPadOS%2026%20%7C%20macOS%2026%20%7C%20watchOS-blue?style=flat-square" alt="Platforms" />
   <img src="https://img.shields.io/badge/UI-SwiftUI%20Liquid%20Glass-7c3aed?style=flat-square" alt="SwiftUI Liquid Glass" />
   <img src="https://img.shields.io/badge/Streaming-Vibepollo%20%2B%20MoonlightCore-10b981?style=flat-square" alt="Vibepollo + MoonlightCore" />
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.19"><strong>⬇️ Download v0.0.19</strong></a> •
+  <a href="https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.20"><strong>⬇️ Download v0.0.20</strong></a> •
   <a href="#-installation"><strong>📲 Installation Guide</strong></a> •
   <a href="#-in-action"><strong>🎬 In Action</strong></a> •
   <a href="./CHANGELOG.md"><strong>📋 Changelog</strong></a>
@@ -121,13 +121,13 @@ Launch **VibeHKTask** with a physical controller connected and it opens straight
 ## 📲 Installation
 
 Download the official release binaries from the releases page:
-👉 **[VibeHKTask Releases — v0.0.19](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.19)**
+👉 **[VibeHKTask Releases — v0.0.20](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.20)**
 
 ---
 
-### 🖥️ macOS (`VibeHKTask-macOS-v0.0.19.zip`)
+### 🖥️ macOS (`VibeHKTask-macOS-v0.0.20.zip`)
 
-1. Download **`VibeHKTask-macOS-v0.0.19.zip`** from the [v0.0.19 release page](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.19).
+1. Download **`VibeHKTask-macOS-v0.0.20.zip`** from the [v0.0.20 release page](https://github.com/Thiefxhunter/VibeHKTask-Releases/releases/tag/v0.0.20).
 2. Double-click the `.zip` to extract it and drag **`VibeHTask.app`** into **`/Applications`**.
 3. Since the app is distributed outside the Mac App Store without Apple notarization, Gatekeeper may block the first launch. To allow it:
    - **Via Finder**: **Right-click** (or `Control + click`) `/Applications/VibeHTask.app` → **Open** → confirm **Open**. *(On macOS Sequoia/Tahoe, if only "Move to Trash" appears, go to **System Settings → Privacy & Security**, scroll down to the `VibeHTask` notice, and click **Open Anyway**).*
@@ -139,9 +139,9 @@ Download the official release binaries from the releases page:
 
 ---
 
-### 📱 iOS / iPadOS (`VibeHKTask-iOS-v0.0.19.ipa`)
+### 📱 iOS / iPadOS (`VibeHKTask-iOS-v0.0.20.ipa`)
 
-The **`VibeHKTask-iOS-v0.0.19.ipa`** bundle already includes the embedded **Apple Watch (`VibeHTask Watch`)** app.
+The **`VibeHKTask-iOS-v0.0.20.ipa`** bundle already includes the embedded **Apple Watch (`VibeHTask Watch`)** app.
 
 > ℹ️ **Bundle ID migration (`v0.0.16+`)**: the package identifier is now **`com.huntertech.VibeHTask`** (Watch: `com.huntertech.VibeHTask.watchkitapp`). If updating from an older build (`com.reinaldolopes.VibeHTask`), it installs as a new app and requires authenticating with the Host once on first launch.
 
@@ -149,24 +149,24 @@ Choose any sideloading method below:
 
 #### Option 1: Sideloadly (Windows or Mac — easiest to get started)
 1. Install [Sideloadly](https://sideloadly.io/) on Windows or Mac and connect your iPhone/iPad via USB cable (or Wi-Fi if already paired).
-2. Download **`VibeHKTask-iOS-v0.0.19.ipa`** and drag it into the Sideloadly window.
+2. Download **`VibeHKTask-iOS-v0.0.20.ipa`** and drag it into the Sideloadly window.
 3. Enter your **Apple ID** (free accounts expire every **7 days**; paid Apple Developer accounts last **1 year**).
 4. Click **Start** and wait for installation to finish.
 5. On your iPhone/iPad, go to **Settings → General → VPN & Device Management**, tap your Apple ID under *Developer App*, and tap **Trust**.
 
 #### Option 2: SideStore / AltStore (automatic refresh without PC)
 1. Set up [SideStore](https://sidestore.io/) (recommended — works directly on iPhone without a PC after initial setup) or [AltStore](https://altstore.io/) on your device.
-2. Download **`VibeHKTask-iOS-v0.0.19.ipa`** in Safari / Files app on your iPhone or iPad.
+2. Download **`VibeHKTask-iOS-v0.0.20.ipa`** in Safari / Files app on your iPhone or iPad.
 3. Open **SideStore** (with WireGuard/StosVPN enabled) or **AltStore**, go to **My Apps**, tap **`+`**, and select the downloaded `.ipa`.
 4. The app will be signed and installed directly on your device with automatic refresh before the 7-day expiry.
 
 #### Option 3: Feather (on-device signing with custom certificate)
-1. If you use your own `.p12` + `.mobileprovision` developer certificate in [Feather](https://github.com/khcrysalis/Feather), import **`VibeHKTask-iOS-v0.0.19.ipa`** into your Feather library.
+1. If you use your own `.p12` + `.mobileprovision` developer certificate in [Feather](https://github.com/khcrysalis/Feather), import **`VibeHKTask-iOS-v0.0.20.ipa`** into your Feather library.
 2. Sign it using your certificate and tap **Install** to install directly on iOS/iPadOS.
 
 #### Option 4: iLoader (Windows or Mac)
 1. Download and open **iLoader** on your computer with your iPhone/iPad connected.
-2. Load **`VibeHKTask-iOS-v0.0.19.ipa`**, enter your signing credentials, and start the installation.
+2. Load **`VibeHKTask-iOS-v0.0.20.ipa`**, enter your signing credentials, and start the installation.
 3. If this is your first free-account signature, trust the profile under **Settings → General → VPN & Device Management**.
 
 > ⚠️ **Required permission on first launch:** when opening **VibeHKTask** for the first time on iOS or iPadOS, **tap Allow for "Local Network"**. Without this permission, the app cannot discover your PC via UDP (`8764`) or connect over LAN or Tailscale.

@@ -4,6 +4,25 @@ Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) es
 
 ---
 
+## [0.0.20] - 2026-12-27 (Build 20)
+
+Correção definitiva de **áudio cortando no macOS/Bluetooth** e otimização completa do **CoverFlow 3D** (eliminação de artefato de linha no background e lag durante scroll rápido).
+
+### Melhorado
+- **CoverFlow 3D Fluido a 120 Hz (`HostCoverArtworkProvider`, `CoverFlowGamesView`, `ConsoleAudioEngine`)**:
+  - Pré-computação única do blur gaussiano em background via `CIContext` + `.clampedToExtent()` (eliminando custo de `.blur(radius:)` por frame e linhas de borda).
+  - Remoção de invalidação contínua por pixel (`zOrderCenterIndex`) e de camada extra `.ultraThinMaterial` full-screen; sombra mantida apenas no card selecionado; debounce de crossfade (`70 ms`), prefetch (`100 ms`) e throttle de efeito sonoro `.coverShift` (`55 ms`).
+  - Hidratação do cache em disco movida para `@concurrent` com atualização em lote de `cacheRevision`.
+
+### Corrigido
+- **Áudio Sem Cortes no macOS & Fones Bluetooth (`OpusAudioRenderer`)**:
+  - Pipeline migrado de agendamento por pacote de `5 ms` no `AVAudioPlayerNode` para **`AVAudioSourceNode` + `AudioPCMBufferRing`** protegido por `OSAllocatedUnfairLock` (zero alocações na thread de áudio).
+  - Pre-buffer calibrado para Bluetooth A2DP (`40 ms` no macOS, `25 ms` no iOS), micro fade-in/fade-out para eliminar estalos, re-prime automático pós-underrun e observer `AVAudioEngineConfigurationChange` para troca de rota/sample rate.
+- **Artefato de Linha no Background do CoverFlow (`CoverFlowBackdropView`)**:
+  - Renderização full-bleed via `GeometryReader` com `.ignoresSafeArea()` na camada raiz do backdrop.
+
+---
+
 ## [0.0.19] - 2026-12-27 (Build 19)
 
 Revisão completa de **Design Engineering, Acessibilidade, Movimento, Gestos Físicos e Swift 6.0** em todas as plataformas (iOS 26, iPadOS 26, macOS 26 e watchOS 26).
