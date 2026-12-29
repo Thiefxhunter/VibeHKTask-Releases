@@ -4,6 +4,28 @@ Todas as mudanças notáveis do **VibeHKTask** (iOS, iPadOS, macOS e watchOS) es
 
 ---
 
+## [0.0.21] - 2026-12-29 (Build 21)
+
+Suporte a **Desbloqueio Remoto por Biometria (Face ID / Touch ID → Windows Host)** e **Apple Pencil (Normal & Pro)** com extensão de protocolo `VIBE_PEN_EXT_PACKET` (`0x55000050`), compatível com **VibeHKTask-Host v0.2.0**.
+
+### Adicionado
+- **Desbloqueio Remoto por Biometria (`BiometricUnlockService`, `BiometricUnlockBannerView`, `BiometricUnlockSettingsView`)**:
+  - Geração de par de chaves **ECDSA P-256** no **Secure Enclave** por Host (`instanceId`), assinatura canônica X9.62 SHA-256 via `LAContext` e `NSFaceIDUsageDescription`.
+  - Integração autenticada (`Cache-Control: no-store`) com `GET /api/system/lock-state`, `GET /api/unlock/status`, `POST /api/unlock/enroll`, `POST /api/unlock/challenge`, `POST /api/unlock/verify` e `POST /api/unlock/revoke`.
+  - Banner contextual **Liquid Glass** na **Home** e em **Controle** quando o PC está bloqueado (`locked` / `pre_logon`) e tela de cadastro/revogação e escolha de método (`auto` / `credential_provider` / `winlogon_pin`) em **Sistema → Rede**.
+- **Apple Pencil Normal & Pro (`VIBE_PEN_EXT_PACKET` `0x55000050`)**:
+  - Extensão de 44 bytes (`LiSendExtendedPenEvent`) em `CMoonlightCommon` (`Input.h`, `Limelight.h`, `InputStream.c`) e ponte `GameControllerInputBridge` com fallback automático para `LiSendPenEvent` (`0x55000003`) e mouse.
+  - `ApplePencilConfig` retrocompatível em `StreamClientConfig`, `ApplePencilStreamController` 240 Hz (`coalescedTouches`, `predictedTouches`, `UIHoverGestureRecognizer` exclusivo, `UIPencilInteraction` Double-Tap & Squeeze Pro, Palm Rejection inteligente/estrito e conversão UIKit → Windows Ink).
+  - Paleta Radial **Liquid Glass**, retículo local de hover e badge Caneta/Borracha no HUD de `StreamSessionView`, além da seção dedicada **APPLE PENCIL** em `StreamClientSettingsView`.
+- **Contratos de Capacidades do Host (`HostModels`)**:
+  - `HostHealthResponse` atualizado com `lockState`, `biometricUnlockReady` e `capabilities` (`HostCapabilities`).
+
+### Corrigido
+- **Retículo de Hover e Fallback de Clique do Apple Pencil**:
+  - Limpeza garantida do retículo local em `.began`/`.ended`/`.cancelled`, pressão mínima de contato (`0.05`) em `.down`/`.move`, `delaysTouchesBegan/Ended = false` no hover e fallback automático para `LiSendPenEvent` / mouse quando o envio retorna erro.
+
+---
+
 ## [0.0.20] - 2026-12-27 (Build 20)
 
 Correção definitiva de **áudio cortando no macOS/Bluetooth** e otimização completa do **CoverFlow 3D** (eliminação de artefato de linha no background e lag durante scroll rápido).
